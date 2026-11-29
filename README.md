@@ -1,2 +1,2 @@
 # MIZAN
-Sistem pengelolaan event kajian 
+Manajemen Informasi Zakat dan Kajian
