@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Dashboard - MIZAN')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/mizan.css') }}">
+</head>
+<body>
+    <div class="app-wrapper">
+        @include('layouts.partials.sidebar')
+
+        <div class="main-area">
+            <header class="topbar">
+                <h1>@yield('header', 'Dashboard')</h1>
+                <div class="user-pill">
+                    <i data-lucide="user-check"></i>
+                    <span>{{ auth()->user()->name ?? 'Tamu' }}</span>
+                </div>
+            </header>
+
+            <main class="content-box">
+                @yield('content')
+            </main>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
