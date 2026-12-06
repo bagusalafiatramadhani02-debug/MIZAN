@@ -23,7 +23,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
-    Route::get('/role', [RoleController::class, 'index'])->name('role.index');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -35,4 +34,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/validasi-kajian', function () {
         return 'Halaman Validasi Kajian (T2) - Berhasil masuk sebagai Admin!';
     })->name('validasi.index');
+
+    Route::get('/role', [RoleController::class, 'index'])->name('role.index');
 });
