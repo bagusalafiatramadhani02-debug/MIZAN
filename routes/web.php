@@ -25,3 +25,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
     Route::get('/role', [RoleController::class, 'index'])->name('role.index');
 });
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+
+    Route::get('/users', function () {
+        return 'Halaman Kelola User (M1) - Berhasil masuk sebagai Admin!';
+    })->name('users.index');
+
+    Route::get('/validasi-kajian', function () {
+        return 'Halaman Validasi Kajian (T2) - Berhasil masuk sebagai Admin!';
+    })->name('validasi.index');
+});
