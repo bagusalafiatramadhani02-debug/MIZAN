@@ -36,7 +36,7 @@ class RoleController extends Controller
 
         $roles = Role::withCount('users')->orderBy('id')->get();
 
-        return view('role', compact('roles'));
+        return view('role.index', compact('roles'));
     }
 
     public function create(): View
