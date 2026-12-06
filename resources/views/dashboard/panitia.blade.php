@@ -28,7 +28,7 @@
 
         <div class="bento-card bento-span-4">
             <div class="stat-header">
-                <div class="stat-label">Lokasi Masjid (M2)</div>
+                <div class="stat-label">Lokasi Masjid</div>
                 <div class="stat-icon info"><i data-lucide="map-pin"></i></div>
             </div>
             <div class="stat-value">{{ $totalTempat }}</div>
@@ -36,7 +36,7 @@
 
         <div class="bento-card bento-span-4">
             <div class="stat-header">
-                <div class="stat-label">Total Jadwal Kajian (M3)</div>
+                <div class="stat-label">Total Jadwal Kajian </div>
                 <div class="stat-icon"><i data-lucide="calendar"></i></div>
             </div>
             <div class="stat-value">{{ $totalKajian }}</div>
