@@ -16,7 +16,7 @@
             <i data-lucide="users"></i>
             <span>Kelola Pengguna</span>
         </a>
-        <a href="<?php echo e(url('/roles')); ?>" class="<?php echo e(request()->is('roles*') ? 'active' : ''); ?>">
+        <a href="<?php echo e(url('/role')); ?>" class="<?php echo e(request()->is('roles*') ? 'active' : ''); ?>">
             <i data-lucide="shield"></i>
             <span>Role</span>
         </a>
