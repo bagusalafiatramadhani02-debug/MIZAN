@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TempatController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\KajianController;
 use Illuminate\Support\Facades\Route;
 
 // Guest
@@ -17,12 +18,14 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+    Route::resource('kajians', KajianController::class)->except(['destroy']);
 });
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
+    Route::resource('kajian', KajianController::class)->except(['destroy']);
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -36,4 +39,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     })->name('validasi.index');
 
     Route::get('/role', [RoleController::class, 'index'])->name('role.index');
+    Route::delete('/role/{role}', [RoleController::class, 'delete'])->name('role.delete');
+    Route::get('/role/create', [RoleController::class, 'create'])->name('role.create');
+    Route::post('/role/create', [RoleController::class, 'store'])->name('role.store');
+    Route::get('/role/{role}/edit', [RoleController::class, 'edit'])->name('role.edit');
+    Route::put('/role/{role}', [RoleController::class, 'update'])->name('role.update');
 });

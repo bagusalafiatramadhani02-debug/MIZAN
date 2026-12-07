@@ -4,7 +4,22 @@
 @section('header', 'Kelola Role')
 
 @section('content')
-<div class="tabel">
+@if (session('error'))
+    <div class="alert-error">
+        {{ session('error') }}
+    </div>
+@endif
+
+@if (session('success'))
+    <div style="background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; padding:12px 16px; border-radius:10px; margin-bottom:16px; font-size:13.5px;">
+        {{ session('success') }}
+    </div>
+@endif
+<a href="{{ route('role.create') }}">
+    <i data-lucide="plus"></i>
+    <span>Tambah Role</span>
+</a>
+<div class="tabel-role">
     <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -26,8 +41,16 @@
                                 </span>
                             </td>
                             <td class="py-3 px-6 text-right space-x-2">
-                                <a href="#" class="text-indigo-600 hover:underline text-sm">Edit</a>
-                                <a href="#" class="text-red-600 hover:underline text-sm">Hapus</a>
+                                <a href="{{ route('role.edit', $role->id) }}" class="text-indigo-600 hover:underline text-sm">
+                                    Edit
+                                </a>
+                                <form action="{{ route('role.delete', $role->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus role {{ $role->name }}?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" style="border:none; cursor:pointer; padding:5px 11px; border-radius:8px; font-size:12.5px; font-weight:600; color:#DC2626; background-color:#FEF2F2; margin-left:6px;">
+                                        Hapus
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty
@@ -43,3 +66,5 @@
     </div>
 </div>
 @endsection
+
+

@@ -41,7 +41,7 @@ class RoleController extends Controller
 
     public function create(): View
     {
-        return view('roles.create');
+        return view('role.create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -51,13 +51,13 @@ class RoleController extends Controller
 
         Role::create($validated);
 
-        return redirect()->route('roles.index')->with('success', 'Role baru berhasil ditambahkan.');
+        return redirect()->route('role.index')->with('success', 'Role baru berhasil ditambahkan.');
     }
 
     public function edit(Role $role): View
     {
 
-        return view('roles.edit', compact('role'));
+        return view('role.edit', compact('role'));
     }
 
     public function update(Request $request, Role $role): RedirectResponse
@@ -66,22 +66,22 @@ class RoleController extends Controller
 
         $role->update($validated);
 
-        return redirect()->route('roles.index')->with('success', 'Role berhasil diperbarui.');
+        return redirect()->route('role.index')->with('success', 'Role berhasil diperbarui.');
     }
 
     public function delete(Role $role): RedirectResponse
     {
 
         if (in_array($role->name, [Role::ADMIN, Role::PANITIA, Role::JAMAAH], true)) {
-            return redirect()->route('roles.index')->with('error', 'Role bawaan sistem tidak dapat dihapus.');
+            return redirect()->route('role.index')->with('error', 'Role bawaan sistem tidak dapat dihapus.');
         }
 
         if ($role->users()->exists()) {
-            return redirect()->route('roles.index')->with('error', 'Role tidak dapat dihapus karena masih digunakan oleh pengguna.');
+            return redirect()->route('role.index')->with('error', 'Role tidak dapat dihapus karena masih digunakan oleh pengguna.');
         }
 
         $role->delete();
 
-        return redirect()->route('roles.index')->with('success', 'Role berhasil dihapus.');
+        return redirect()->route('role.index')->with('success', 'Role berhasil dihapus.');
     }
 }
