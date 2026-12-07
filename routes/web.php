@@ -6,6 +6,7 @@ use App\Http\Controllers\TempatController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\KajianController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
 // Guest
 Route::get('/', function () {
@@ -37,11 +38,19 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/validasi-kajian', function () {
         return 'Halaman Validasi Kajian - Berhasil masuk sebagai Admin!';
     })->name('validasi.index');
-
     Route::get('/role', [RoleController::class, 'index'])->name('role.index');
     Route::delete('/role/{role}', [RoleController::class, 'delete'])->name('role.delete');
     Route::get('/role/create', [RoleController::class, 'create'])->name('role.create');
     Route::post('/role/create', [RoleController::class, 'store'])->name('role.store');
     Route::get('/role/{role}/edit', [RoleController::class, 'edit'])->name('role.edit');
     Route::put('/role/{role}', [RoleController::class, 'update'])->name('role.update');
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+
 });
