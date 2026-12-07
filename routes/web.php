@@ -22,6 +22,7 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+    Route::resource('kajians', KajianController::class)->except(['destroy']);
 });
 
 Route::middleware('auth')->group(function () {
@@ -46,6 +47,7 @@ Route::middleware(['auth', 'role:admin,panitia'])->group(function () {
     Route::post('/kajian/{kajian}/batal', [KajianController::class, 'batal'])->name('kajian.batal');
     Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
     ->name('pendaftaran-kajian.admin.index');
+    Route::resource('kajian', KajianController::class)->except(['destroy']);
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
