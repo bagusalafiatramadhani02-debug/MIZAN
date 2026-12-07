@@ -14,45 +14,94 @@
         <div class="menu-label">Administrator</div>
         <a href="<?php echo e(url('/users')); ?>" class="<?php echo e(request()->is('users*') ? 'active' : ''); ?>">
             <i data-lucide="users"></i>
-            <span>Kelola Pengguna (M1)</span>
+            <span>Kelola Pengguna</span>
         </a>
-        <a href="<?php echo e(url('/validasi-kajian')); ?>" class="<?php echo e(request()->is('validasi-kajian*') ? 'active' : ''); ?>">
-            <i data-lucide="shield-check"></i>
-            <span>Validasi Kajian (T1)</span>
+        <a href="<?php echo e(url('/role')); ?>" class="<?php echo e(request()->is('role*') ? 'active' : ''); ?>">
+            <i data-lucide="shield"></i>
+            <span>Role</span>
+        </a>
+        <a href="<?php echo e(url('/kajians')); ?>" class="<?php echo e(request()->is('kajians*') ? 'active' : ''); ?>">
+            <i data-lucide="calendar-days"></i>
+            <span>Kajian</span>
+        </a>
+        <a href="<?php echo e(url('/pendaftaran-kajian')); ?>" class="<?php echo e(request()->is('pendaftaran-kajian*') ? 'active' : ''); ?>">
+            <i data-lucide="clipboard-list"></i>
+            <span>Pendaftaran Kajian</span>
+        </a>
+        <a href="<?php echo e(url('/checkin')); ?>" class="<?php echo e(request()->is('checkin*') ? 'active' : ''); ?>">
+            <i data-lucide="qr-code"></i>
+            <span>Check-in Peserta</span>
+        </a>
+        <a href="<?php echo e(url('/pembatalan-kajian')); ?>" class="<?php echo e(request()->is('pembatalan-kajian*') ? 'active' : ''); ?>">
+            <i data-lucide="history"></i>
+            <span>Pembatalan Kajian</span>
+        </a>
+        <a href="<?php echo e(route('tempats.index')); ?>" class="<?php echo e(request()->is('tempats*') ? 'active' : ''); ?>">
+            <i data-lucide="map-pin"></i>
+            <span>Data Tempat</span>
         </a>
     <?php endif; ?>
 
     
     <?php if(auth()->check() && auth()->user()->role_id == 2): ?>
         <div class="menu-label">Panitia Kajian</div>
-        <a href="<?php echo e(url('/tempats')); ?>" class="<?php echo e(request()->is('tempats*') ? 'active' : ''); ?>">
-            <i data-lucide="map-pin"></i>
-            <span>Data Lokasi Masjid (M2)</span>
-        </a>
+
         <a href="<?php echo e(url('/kajians')); ?>" class="<?php echo e(request()->is('kajians*') ? 'active' : ''); ?>">
-            <i data-lucide="calendar"></i>
-            <span>Jadwal Kajian (M3)</span>
+            <i data-lucide="calendar-days"></i>
+            <span>Kelola Kajian</span>
         </a>
+
+        <a href="<?php echo e(url('/pendaftaran-kajian')); ?>" class="<?php echo e(request()->is('pendaftaran-kajian*') ? 'active' : ''); ?>">
+            <i data-lucide="clipboard-list"></i>
+            <span>Pendaftaran Kajian</span>
+        </a>
+
         <a href="<?php echo e(url('/checkin')); ?>" class="<?php echo e(request()->is('checkin*') ? 'active' : ''); ?>">
             <i data-lucide="qr-code"></i>
-            <span>Check-in Peserta (T4)</span>
+            <span>Check-in Peserta</span>
+        </a>
+
+        <a href="<?php echo e(url('/pembatalan-kajian')); ?>" class="<?php echo e(request()->is('pembatalan-kajian*') ? 'active' : ''); ?>">
+            <i data-lucide="history"></i>
+            <span>Pembatalan Kajian</span>
+        </a>
+
+        <a href="<?php echo e(route('tempats.index')); ?>" class="<?php echo e(request()->is('tempats*') ? 'active' : ''); ?>">
+            <i data-lucide="map-pin"></i>
+            <span>Data Tempat</span>
         </a>
     <?php endif; ?>
 
     
     <?php if(auth()->check() && auth()->user()->role_id == 3): ?>
         <div class="menu-label">Jamaah</div>
+
         <a href="<?php echo e(url('/katalog-kajian')); ?>" class="<?php echo e(request()->is('katalog-kajian*') ? 'active' : ''); ?>">
             <i data-lucide="search"></i>
             <span>Cari Kajian</span>
         </a>
+
         <a href="<?php echo e(url('/tiket-saya')); ?>" class="<?php echo e(request()->is('tiket-saya*') ? 'active' : ''); ?>">
-            <i data-lucide="ticket"></i>
-            <span>Tiket Pendaftaran Saya</span>
+            <i data-lucide="clipboard-list"></i>
+            <span>Pendaftaran &amp; Peserta Saya</span>
+        </a>
+
+        <a href="<?php echo e(url('/status-kehadiran')); ?>" class="<?php echo e(request()->is('status-kehadiran*') ? 'active' : ''); ?>">
+            <i data-lucide="qr-code"></i>
+            <span>Status Kehadiran Saya</span>
+        </a>
+
+        <a href="<?php echo e(url('/riwayat-pembatalan')); ?>" class="<?php echo e(request()->is('riwayat-pembatalan*') ? 'active' : ''); ?>">
+            <i data-lucide="history"></i>
+            <span>Riwayat Pembatalan</span>
+        </a>
+
+        <a href="<?php echo e(url('/profil')); ?>" class="<?php echo e(request()->is('profil*') ? 'active' : ''); ?>">
+            <i data-lucide="user-round"></i>
+            <span>Profil Saya</span>
         </a>
     <?php endif; ?>
-
-    <div class="sidebar-footer">
+        <div class="sidebar-footer">
         <form action="<?php echo e(url('/logout')); ?>" method="POST">
             <?php echo csrf_field(); ?>
             <button type="submit" class="btn-logout">
@@ -61,4 +110,5 @@
             </button>
         </form>
     </div>
-</aside><?php /**PATH C:\laragon\www\MIZAN\resources\views/layouts/partials/sidebar.blade.php ENDPATH**/ ?>
+</aside>
+<?php /**PATH C:\laragon\www\MIZAN\resources\views/layouts/partials/sidebar.blade.php ENDPATH**/ ?>
