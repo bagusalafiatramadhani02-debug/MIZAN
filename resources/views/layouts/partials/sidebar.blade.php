@@ -16,7 +16,7 @@
             <i data-lucide="users"></i>
             <span>Kelola Pengguna</span>
         </a>
-        <a href="{{ url('/role') }}" class="{{ request()->is('roles*') ? 'active' : '' }}">
+        <a href="{{ url('/role') }}" class="{{ request()->is('role*') ? 'active' : '' }}">
             <i data-lucide="shield"></i>
             <span>Role</span>
         </a>

@@ -27,9 +27,12 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
+    Route::get('/users', function () {
+        return 'Halaman Kelola User - Berhasil masuk sebagai Admin!';
+    })->name('users.index');
 
     Route::get('/validasi-kajian', function () {
-        return 'Halaman Validasi Kajian (T2) - Berhasil masuk sebagai Admin!';
+        return 'Halaman Validasi Kajian - Berhasil masuk sebagai Admin!';
     })->name('validasi.index');
 
     Route::get('/role', [RoleController::class, 'index'])->name('role.index');
