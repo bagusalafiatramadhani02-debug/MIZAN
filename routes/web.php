@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TempatController;
 use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
 // Guest
 Route::get('/', function () {
@@ -34,6 +35,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/validasi-kajian', function () {
         return 'Halaman Validasi Kajian - Berhasil masuk sebagai Admin!';
     })->name('validasi.index');
-
     Route::get('/role', [RoleController::class, 'index'])->name('role.index');
+
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+    Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
+    
 });

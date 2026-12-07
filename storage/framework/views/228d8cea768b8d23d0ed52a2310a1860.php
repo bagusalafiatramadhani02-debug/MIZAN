@@ -1,5 +1,3 @@
-
-
 <?php $__env->startSection('title', 'Dashboard Admin - MIZAN'); ?>
 <?php $__env->startSection('header', 'Dashboard Administrator'); ?>
 
@@ -59,10 +57,11 @@
                 <span class="bento-tag tag-olive">Arsip Keputusan</span>
                 <h3 class="bento-title">Kajian Ditolak: <?php echo e($kajianDitolak); ?> Jadwal</h3>
                 <p class="bento-desc">
-                    Setiap persetujuan maupun penolakan tercatat otomatis pada riwayat validasi (T1) beserta catatan revisi untuk panitia penyelenggara.
+                    Setiap persetujuan maupun penolakan tercatat otomatis pada riwayat validasi beserta catatan revisi untuk panitia penyelenggara.
                 </p>
             </div>
         </div>
     </div>
 <?php $__env->stopSection(); ?>
+
 <?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\MIZAN\resources\views/dashboard/admin.blade.php ENDPATH**/ ?>
