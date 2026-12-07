@@ -40,7 +40,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 1,
                 'role_id' => 1,
-                'name' => 'Rama (Admin)',
+                'name' => 'Rama',
                 'email' => 'admin@mizan.test',
                 'password' => Hash::make('password123'),
                 'phone' => '081234567890',
@@ -50,7 +50,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 2,
                 'role_id' => 2,
-                'name' => 'Hamas (Panitia)',
+                'name' => 'Hamas',
                 'email' => 'panitia@mizan.test',
                 'password' => Hash::make('password123'),
                 'phone' => '081234567891',
@@ -60,7 +60,7 @@ class DatabaseSeeder extends Seeder
             [
                 'id' => 3,
                 'role_id' => 3,
-                'name' => 'Ghazi (Jamaah)',
+                'name' => 'Ghazi',
                 'email' => 'jamaah@mizan.test',
                 'password' => Hash::make('password123'),
                 'phone' => '081234567892',
