@@ -5,7 +5,6 @@
 @section('content')
     <div class="brand">
         <h2>Selamat Datang Kembali</h2>
-        <p class="subtitle">Masuk menggunakan akun Admin, Panitia, atau Jamaah</p>
     </div>
 
     @if ($errors->any())

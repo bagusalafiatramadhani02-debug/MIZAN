@@ -59,7 +59,7 @@
                 <span class="bento-tag tag-olive">Arsip Keputusan</span>
                 <h3 class="bento-title">Kajian Ditolak: {{ $kajianDitolak }} Jadwal</h3>
                 <p class="bento-desc">
-                    Setiap persetujuan maupun penolakan tercatat otomatis pada riwayat validasi (T1) beserta catatan revisi untuk panitia penyelenggara.
+                    Setiap persetujuan maupun penolakan tercatat otomatis pada riwayat validasi beserta catatan revisi untuk panitia penyelenggara.
                 </p>
             </div>
         </div>
