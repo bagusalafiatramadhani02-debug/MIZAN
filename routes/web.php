@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TempatController;
+use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
 // Guest
@@ -25,6 +26,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
+
     Route::get('/users', function () {
         return 'Halaman Kelola User - Berhasil masuk sebagai Admin!';
     })->name('users.index');
@@ -32,4 +34,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/validasi-kajian', function () {
         return 'Halaman Validasi Kajian - Berhasil masuk sebagai Admin!';
     })->name('validasi.index');
+
+    Route::get('/role', [RoleController::class, 'index'])->name('role.index');
 });
