@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TempatController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PendaftaranKajianController;
 use Illuminate\Support\Facades\Route;
 
 // Guest
@@ -23,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
+    Route::get('/pendaftaran-kajian/{pendaftaranKajian}', [PendaftaranKajianController::class, 'show'])
+        ->name('pendaftaran-kajian.show');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -36,4 +39,24 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     })->name('validasi.index');
 
     Route::get('/role', [RoleController::class, 'index'])->name('role.index');
+
+    Route::resource('tempats', TempatController::class)
+        ->except(['index', 'show']);
+
+    Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
+    ->name('pendaftaran-kajian.admin.index');
+});
+
+Route::middleware(['auth', 'role:jamaah'])->group(function () {
+    Route::get('/kajians/{kajian}/pendaftaran', [PendaftaranKajianController::class, 'create'])
+        ->name('pendaftaran-kajian.create');
+
+    Route::post('/kajians/{kajian}/pendaftaran', [PendaftaranKajianController::class, 'store'])
+        ->name('pendaftaran-kajian.store');
+
+    Route::get('/katalog-kajian', [PendaftaranKajianController::class, 'index'])
+        ->name('katalog-kajian.index');
+
+    Route::get('/tiket-saya', [PendaftaranKajianController::class, 'tiket'])
+        ->name('tiket-saya.index');
 });
