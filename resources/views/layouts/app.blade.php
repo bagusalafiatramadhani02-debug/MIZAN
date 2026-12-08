@@ -33,6 +33,7 @@
             <main class="content-box">
                 @yield('content')
             </main>
+            @include('layouts.partials.info-footer')
         </div>
     </div>
 

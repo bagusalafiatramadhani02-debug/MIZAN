@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kajian;
 use App\Models\PendaftaranKajian;
+use App\Models\DaftarPeserta;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -155,5 +156,14 @@ class PendaftaranKajianController extends Controller
         ])->latest()->get();
 
         return view('pendaftaran-kajian.admin-index', compact('pendaftarans'));
+    }
+
+
+    public function toggleAttendance(DaftarPeserta $peserta): RedirectResponse
+    {
+        $peserta->is_hadir = ! $peserta->is_hadir;
+        $peserta->save();
+
+        return back()->with('success', 'Status kehadiran berhasil diperbarui.');
     }
 }
