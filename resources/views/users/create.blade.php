@@ -26,7 +26,7 @@
         </div>
     @endif
 
-    <form action="{{ route('users.store') }}" method="POST" class="mizan-form">
+    <form action="{{ route('kajian.store') }}" method="POST">
         @csrf
 
         <div class="form-grid">
