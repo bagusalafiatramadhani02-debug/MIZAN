@@ -4,9 +4,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TempatController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\PendaftaranKajianController;
 use App\Http\Controllers\KajianController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
+
 
 // Guest
 Route::get('/', function () {
@@ -27,6 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
     Route::resource('kajian', KajianController::class)->except(['destroy']);
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('/pendaftaran-kajian/{pendaftaranKajian}', [PendaftaranKajianController::class, 'show'])
+        ->name('pendaftaran-kajian.show');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -53,4 +60,24 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::put('/users/{id}', [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{id}', [UserController::class, 'destroy'])->name('users.destroy');
 
+
+    Route::resource('tempats', TempatController::class)
+        ->except(['index', 'show']);
+
+    Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
+    ->name('pendaftaran-kajian.admin.index');
+});
+
+Route::middleware(['auth', 'role:jamaah'])->group(function () {
+    Route::get('/kajians/{kajian}/pendaftaran', [PendaftaranKajianController::class, 'create'])
+        ->name('pendaftaran-kajian.create');
+
+    Route::post('/kajians/{kajian}/pendaftaran', [PendaftaranKajianController::class, 'store'])
+        ->name('pendaftaran-kajian.store');
+
+    Route::get('/katalog-kajian', [PendaftaranKajianController::class, 'index'])
+        ->name('katalog-kajian.index');
+
+    Route::get('/pendaftaran-saya', [PendaftaranKajianController::class, 'tiket'])
+        ->name('pendaftaran-saya.index');
 });

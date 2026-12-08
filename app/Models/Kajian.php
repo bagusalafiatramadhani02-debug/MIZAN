@@ -47,4 +47,14 @@ class Kajian extends Model
     {
         return $this->hasMany(RiwayatPembatalanKajian::class, 'kajian_id');
     }
+
+    public function pendaftarans(): HasMany
+    {
+        return $this->hasMany(PendaftaranKajian::class);
+    }
+
+    public function daftarPesertas(): HasMany
+    {
+        return $this->hasMany(DaftarPeserta::class);
+    }
 }
