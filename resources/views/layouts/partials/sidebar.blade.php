@@ -20,7 +20,7 @@
             <i data-lucide="shield"></i>
             <span>Role</span>
         </a>
-        <a href="{{ url('/kajians') }}" class="{{ request()->is('kajians*') ? 'active' : '' }}">
+        <a href="{{ url('/kajian') }}" class="{{ request()->is('kajian*') ? 'active' : '' }}">
             <i data-lucide="calendar-days"></i>
             <span>Kajian</span>
         </a>
