@@ -54,11 +54,6 @@
             <span>Peserta Kajian</span>
         </a>
 
-        <a href="{{ url('/pembatalan-kajian') }}" class="{{ request()->is('pembatalan-kajian*') ? 'active' : '' }}">
-            <i data-lucide="history"></i>
-            <span>Pembatalan Kajian</span>
-        </a>
-
         <a href="{{ route('tempats.index') }}" class="{{ request()->is('tempats*') ? 'active' : '' }}">
             <i data-lucide="map-pin"></i>
             <span>Data Tempat</span>
