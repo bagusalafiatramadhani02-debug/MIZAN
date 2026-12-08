@@ -1,7 +1,6 @@
 <aside class="sidebar">
-    <div class="sidebar-logo">
-        MIZAN
-        <span>Sistem Manajemen Kajian</span>
+    <div class="sidebar-brand">
+    <div class="sidebar-brand-arabic">ميزان</div>
     </div>
 
     <a href="{{ url('/dashboard') }}" class="{{ request()->is('dashboard') ? 'active' : '' }}">

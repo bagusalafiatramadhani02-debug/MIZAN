@@ -1282,3 +1282,25 @@ a.user-pill {
     width: 13px;
     height: 13px;
 }
+/* --- Brand Sidebar (Logo Arab) --- */
+/* --- Brand Sidebar (Logo Arab) --- */
+.sidebar-brand {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.sidebar-brand-arabic {
+    font-family: 'Readex Pro', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #2e9537;
+    line-height: 1.45;
+    margin-bottom: 4px;
+    letter-spacing: 0;
+}
+
+.sidebar-brand-subtitle {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.4;
+}
