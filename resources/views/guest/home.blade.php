@@ -14,10 +14,7 @@
     {{-- Navbar --}}
     <header class="navbar">
         <div class="container nav-inner">
-            <a href="{{ route('home') }}" class="nav-brand">
-                MIZAN
-                <span>Direktori Kajian Islam</span>
-            </a>
+            <div class="sidebar-brand-arabic">ميزان</div>
 
             <nav class="nav-actions">
                 @auth
