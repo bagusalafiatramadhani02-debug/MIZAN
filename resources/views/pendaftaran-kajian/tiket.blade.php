@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tiket Saya - MIZAN')
+@section('title', 'Pendaftaran Saya - MIZAN')
 @section('header', 'Pendaftaran Saya')
 
 @section('content')

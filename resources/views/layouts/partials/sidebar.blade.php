@@ -82,15 +82,10 @@
             <span>Cari Kajian</span>
         </a>
 
-        <a href="{{ url('/tiket-saya') }}"
-            class="{{ request()->is('tiket-saya*') || request()->routeIs('pendaftaran-kajian.show') ? 'active' : '' }}">
+        <a href="{{ url('/pendaftaran-saya') }}"
+            class="{{ request()->is('pendaftaran-saya*') || request()->routeIs('pendaftaran-kajian.show') ? 'active' : '' }}">
             <i data-lucide="clipboard-list"></i>
             <span>Pendaftaran Saya</span>
-        </a>
-
-        <a href="{{ url('/profil') }}" class="{{ request()->is('profil*') ? 'active' : '' }}">
-            <i data-lucide="user-round"></i>
-            <span>Profil Saya</span>
         </a>
     @endif
     <div class="sidebar-footer">

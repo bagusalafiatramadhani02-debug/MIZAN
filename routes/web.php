@@ -57,6 +57,6 @@ Route::middleware(['auth', 'role:jamaah'])->group(function () {
     Route::get('/katalog-kajian', [PendaftaranKajianController::class, 'index'])
         ->name('katalog-kajian.index');
 
-    Route::get('/tiket-saya', [PendaftaranKajianController::class, 'tiket'])
-        ->name('tiket-saya.index');
+    Route::get('/pendaftaran-saya', [PendaftaranKajianController::class, 'tiket'])
+        ->name('pendaftaran-saya.index');
 });
