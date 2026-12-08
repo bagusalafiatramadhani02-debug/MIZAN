@@ -22,7 +22,7 @@
         </a>
         <a href="{{ url('/kajian') }}" class="{{ request()->is('kajian*') ? 'active' : '' }}">
             <i data-lucide="calendar-days"></i>
-            <span>Kajian</span>
+            <span>Kelola Kajian</span>
         </a>
         <a href="{{ route('validasi.index') }}" class="{{ request()->is('validasi-kajian*') ? 'active' : '' }}">
             <i data-lucide="shield-check"></i>
@@ -31,16 +31,7 @@
         <a href="{{ route('pendaftaran-kajian.admin.index') }}"
             class="{{ request()->is('pendaftaran-kajian*') ? 'active' : '' }}">
             <i data-lucide="clipboard-list"></i>
-            <span>Pendaftaran Kajian</span>
-        </a>
-        <a href="{{ url('/checkin') }}" class="{{ request()->is('checkin*') ? 'active' : '' }}">
-            <i data-lucide="qr-code"></i>
-            <span>Check-in Peserta</span>
-        </a>
-        <a href="{{ url('/pembatalan-kajian') }}" class="{{ request()->is('pembatalan-kajian*') ? 'active' : '' }}">
-            <i data-lucide="history"></i>
-            <span>Pembatalan Kajian</span>
-        </a>
+            <span>Peserta Kajian</span>
         <a href="{{ route('tempats.index') }}" class="{{ request()->is('tempats*') ? 'active' : '' }}">
             <i data-lucide="map-pin"></i>
             <span>Data Tempat</span>
