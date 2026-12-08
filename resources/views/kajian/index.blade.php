@@ -67,14 +67,14 @@
                             @endif
 
                             <td class="kanan">
-                                <a href="{{ route('kajian.show', $k->id) }}" class="aksi detail">Detail</a>
+                                <a class="btn-card-edit" href="{{ route('kajian.show', $k->id) }}" class="aksi detail">Detail</a>
 
                                 @if (
                                     auth()->check() &&
                                     in_array((int) auth()->user()->role_id, [1, 2], true) &&
                                     in_array($k->status, ['pending', 'ditolak'], true)
                                 )
-                                    <a href="{{ route('kajian.edit', $k->id) }}" class="aksi edit">Edit</a>
+                                    <a class="btn-card-edit" href="{{ route('kajian.edit', $k->id) }}" class="aksi edit">Edit</a>
                                 @endif
                                 @if (
                                     auth()->check() &&
@@ -82,7 +82,7 @@
                                     (int) $k->created_by === (int) auth()->id() &&
                                     in_array($k->status, ['pending', 'disetujui'], true)
                                 )
-                                    <a href="{{ route('kajian.batal.form', $k->id) }}" class="aksi batal">Batalkan</a>
+                                    <a class="btn-card-delete" href="{{ route('kajian.batal.form', $k->id) }}" class="aksi batal">Batalkan</a>
                                 @endif
                             </td>
                         </tr>
