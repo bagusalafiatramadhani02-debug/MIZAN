@@ -30,15 +30,7 @@
                             {{ $pendaftaran->user->name }}
                         </td>
                         <td style="padding: 12px;">
-                            <ul style="list-style: none; margin: 0; padding: 0;">
-                                @foreach ($pendaftaran->peserta as $peserta)
-                                    <li>
-                                        {{ $peserta->nama_peserta }}
-                                        ({{ $peserta->jenis_kelamin }})
-                                        — {{ $peserta->is_hadir ? 'Hadir' : 'Belum hadir' }}
-                                    </li>
-                                @endforeach
-                            </ul>
+                            {{ $pendaftaran->jumlah_peserta }} orang
                         </td>
                         <td style="padding: 12px;">
                             <a href="{{ route('pendaftaran-kajian.show', $pendaftaran) }}">

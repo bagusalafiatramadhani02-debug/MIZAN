@@ -855,3 +855,155 @@ input:focus, select:focus, textarea:focus {
     font-size: 0.78rem;
     color: #64748b;
 }
+
+.kajian-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 4px 2px 14px;
+    scroll-snap-type: x mandatory;
+}
+
+.kajian-card {
+    flex: 0 0 310px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.kajian-card__image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: var(--bg-elevated);
+}
+
+.kajian-card__body {
+    padding: 16px;
+}
+
+.kajian-card__body h2 {
+    margin: 0 0 14px;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.kajian-card__body p {
+    margin: 9px 0;
+    color: var(--text-muted);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.kajian-card__body > a {
+    display: inline-flex;
+    margin-top: 8px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--accent-primary);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kajian-card__body > a:hover {
+    background: var(--accent-primary-hover);
+}
+
+@media (max-width: 640px) {
+    .kajian-card {
+        flex-basis: min(82vw, 320px);
+    }
+
+    .kajian-card__image {
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: var(--accent-primary);
+}
+
+.kajian-card__image svg {
+    width: 44px;
+    height: 44px;
+    stroke-width: 1.5;
+}
+}
+
+.kajian-card__info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.kajian-card__info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.kajian-card__info svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin-top: 1px;
+    color: var(--text-primary);
+}
+
+.pendaftaran-card {
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.pendaftaran-card > h2 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;}
+
+.pendaftaran-card .kajian-card__info-list {
+    margin: 0;
+}
+
+.pendaftaran-card > form {
+    margin: 0;
+}
+
+.pendaftaran-card > a {
+    align-self: flex-start;
+}
+
+.pendaftaran-card .btn-primary.btn-icon {
+    width: fit-content;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.pendaftaran-card .btn-primary.btn-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pendaftaran-card .btn-secondary.btn-icon {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+}
+
+.pendaftaran-card .btn-secondary.btn-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pendaftaran-card > a.btn-secondary.btn-icon {
+    margin-top: 12px;
+}
