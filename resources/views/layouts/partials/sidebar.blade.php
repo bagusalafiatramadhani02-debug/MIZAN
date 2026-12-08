@@ -47,11 +47,6 @@
             <span>Kelola Kajian</span>
         </a>
 
-        <a href="{{ url('/pendaftaran-kajian') }}" class="{{ request()->is('pendaftaran-kajian*') ? 'active' : '' }}">
-            <i data-lucide="clipboard-list"></i>
-            <span>Pendaftaran Kajian</span>
-        </a>
-
         <a href="{{ url('/checkin') }}" class="{{ request()->is('checkin*') ? 'active' : '' }}">
             <i data-lucide="qr-code"></i>
             <span>Check-in Peserta</span>

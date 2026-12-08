@@ -44,6 +44,8 @@ Route::middleware(['auth', 'role:admin,panitia'])->group(function () {
     Route::post('/kajian/{kajian}/edit', [KajianController::class, 'update'])->name('kajian.update');
     Route::get('/kajian/{kajian}', [KajianController::class, 'show'])->name('kajian.show');
     Route::post('/kajian/{kajian}/batal', [KajianController::class, 'batal'])->name('kajian.batal');
+    Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
+    ->name('pendaftaran-kajian.admin.index');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -74,8 +76,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('tempats', TempatController::class)
         ->except(['index', 'show']);
 
-    Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
-    ->name('pendaftaran-kajian.admin.index');
+
 });
 
 Route::middleware(['auth', 'role:jamaah'])->group(function () {

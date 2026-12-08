@@ -120,11 +120,6 @@
         </div>
     </main>
 
-    <footer class="home-footer">
-        <div class="container">
-            &copy; {{ date('Y') }} MIZAN &mdash; Manajemen Informasi Zakat dan Kajian.
-        </div>
-    </footer>
 </div>
 
 <script src="https://unpkg.com/lucide@latest"></script>
