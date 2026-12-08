@@ -24,7 +24,8 @@
             <i data-lucide="calendar-days"></i>
             <span>Kajian</span>
         </a>
-        <a href="{{ url('/pendaftaran-kajian') }}" class="{{ request()->is('pendaftaran-kajian*') ? 'active' : '' }}">
+        <a href="{{ route('pendaftaran-kajian.admin.index') }}"
+            class="{{ request()->is('pendaftaran-kajian*') ? 'active' : '' }}">
             <i data-lucide="clipboard-list"></i>
             <span>Pendaftaran Kajian</span>
         </a>
@@ -81,27 +82,13 @@
             <span>Cari Kajian</span>
         </a>
 
-        <a href="{{ url('/tiket-saya') }}" class="{{ request()->is('tiket-saya*') ? 'active' : '' }}">
+        <a href="{{ url('/pendaftaran-saya') }}"
+            class="{{ request()->is('pendaftaran-saya*') || request()->routeIs('pendaftaran-kajian.show') ? 'active' : '' }}">
             <i data-lucide="clipboard-list"></i>
-            <span>Pendaftaran &amp; Peserta Saya</span>
-        </a>
-
-        <a href="{{ url('/status-kehadiran') }}" class="{{ request()->is('status-kehadiran*') ? 'active' : '' }}">
-            <i data-lucide="qr-code"></i>
-            <span>Status Kehadiran Saya</span>
-        </a>
-
-        <a href="{{ url('/riwayat-pembatalan') }}" class="{{ request()->is('riwayat-pembatalan*') ? 'active' : '' }}">
-            <i data-lucide="history"></i>
-            <span>Riwayat Pembatalan</span>
-        </a>
-
-        <a href="{{ url('/profil') }}" class="{{ request()->is('profil*') ? 'active' : '' }}">
-            <i data-lucide="user-round"></i>
-            <span>Profil Saya</span>
+            <span>Pendaftaran Saya</span>
         </a>
     @endif
-        <div class="sidebar-footer">
+    <div class="sidebar-footer">
         <form action="{{ url('/logout') }}" method="POST">
             @csrf
             <button type="submit" class="btn-logout">

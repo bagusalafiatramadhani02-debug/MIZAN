@@ -855,3 +855,80 @@ input:focus, select:focus, textarea:focus {
     font-size: 0.78rem;
     color: #64748b;
 }
+/* === SIMPLE PROFILE === */
+a.user-pill {
+    text-decoration: none;
+    cursor: pointer;
+}
+.profile-simple {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+}
+.profile-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+.profile-initial {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.role-tag {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 99px;
+}
+.profile-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.profile-info-table td {
+    padding: 6px 0;
+    color: #334155;
+}
+.profile-info-table td:first-child {
+    width: 130px;
+    color: #64748b;
+}
+.profile-form .form-group {
+    margin-bottom: 12px;
+}
+.profile-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #334155;
+}
+.profile-form input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
