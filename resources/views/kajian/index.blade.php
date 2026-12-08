@@ -82,12 +82,15 @@
                             @endif
                             </td>
                             <td style="padding:14px 18px; text-align:right; white-space:nowrap;">
-                                <a href="{{ route('kajian.show', $k->id) }}" style="font-size:13px; font-weight:600; color:var(--accent-secondary); text-decoration:none; margin-right:8px;">
-                                    Detail
+                                <a href="{{ route('kajian.show', $k->id) }}" class="btn-card-detail">
+                                    <i data-lucide="eye"></i>
+                                    <span>Detail</span>
                                 </a>
+
                                 @if (auth()->check() && in_array((int) auth()->user()->role_id, [1,2], true))
-                                    <a href="{{ route('kajian.edit', $k->id) }}" style="font-size:13px; font-weight:600; color:var(--accent-primary); text-decoration:none;">
-                                        Edit
+                                    <a href="{{ route('kajian.edit', $k->id) }}" class="btn-card-edit" style="margin-left: 6px;">
+                                        <i data-lucide="pencil"></i>
+                                        <span>Edit</span>
                                     </a>
                                 @endif
                             </td>
