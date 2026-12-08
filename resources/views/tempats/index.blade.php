@@ -4,67 +4,70 @@
 @section('header', 'Data Tempat')
 
 @section('content')
-    <div class="bento-card">
-        @if (auth()->user()->role_id == 1)
-            <p style="margin-bottom: 16px;">
-                <a href="{{ route('tempats.create') }}">+ Tambah Tempat</a>
-            </p>
+<div class="mizan-card tempat-header-card">
+    <div class="page-header">
+        <div>
+            <h2 class="page-title">Data Tempat</h2>
+            <p class="page-subtitle">Daftar seluruh masjid dan lokasi pelaksanaan kajian MIZAN.</p>
+        </div>
+
+        @if (auth()->user()?->role_id == 1)
+            <a href="{{ route('tempats.create') }}" class="btn-primary btn-icon">
+                <i data-lucide="plus"></i>
+                <span>Tambah Tempat</span>
+            </a>
         @endif
-
-        @if (session('success'))
-            <p style="color: green; margin-bottom: 16px;">
-                {{ session('success') }}
-            </p>
-        @endif
-
-        <table style="width: 100%; border-collapse: collapse; text-align: left;">
-            <thead>
-                <tr>
-                    <th style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">Nama Tempat</th>
-                    <th style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">Alamat</th>
-                    @if (auth()->user()->role_id == 1)
-                        <th style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">Aksi</th>
-                    @endif
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($tempats as $tempat)
-                    <tr>
-                        <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
-                            {{ $tempat->nama_tempat }}
-                        </td>
-                        <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
-                            {{ $tempat->alamat }}
-                        </td>
-
-                        @if (auth()->user()->role_id == 1)
-                            <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
-                                <a href="{{ route('tempats.edit', $tempat) }}">Edit</a>
-
-                                <form
-                                    action="{{ route('tempats.destroy', $tempat) }}"
-                                    method="POST"
-                                    style="display: inline;"
-                                    onsubmit="return confirm('Yakin ingin menghapus tempat ini?')"
-                                >
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit">Hapus</button>
-                                </form>
-                            </td>
-                        @endif
-                    </tr>
-                @empty
-                    <tr>
-                        <td
-                            colspan="{{ auth()->user()->role_id == 1 ? 3 : 2 }}"
-                            style="padding: 12px;"
-                        >
-                            Belum ada data tempat.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
     </div>
+
+    @if (session('success'))
+        <div class="alert-success tempat-alert">
+            {{ session('success') }}
+        </div>
+    @endif
+</div>
+
+<div class="tempat-grid">
+    @forelse ($tempats as $tempat)
+        <div class="tempat-card">
+            <div>
+                <div class="tempat-card-top">
+                    <div class="tempat-icon-badge">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <span class="tempat-tag">Lokasi Kajian</span>
+                </div>
+
+                <h3 class="tempat-title">{{ $tempat->nama_tempat }}</h3>
+                <p class="tempat-address">{{ $tempat->alamat }}</p>
+            </div>
+
+            @if (auth()->user()?->role_id == 1)
+                <div class="tempat-card-footer">
+                    <a href="{{ route('tempats.edit', $tempat) }}" class="btn-card-edit">
+                        <i data-lucide="pencil"></i>
+                        <span>Edit</span>
+                    </a>
+
+                    <form
+                        action="{{ route('tempats.destroy', $tempat) }}"
+                        method="POST"
+                        class="tempat-delete-form"
+                        onsubmit="return confirm('Yakin ingin menghapus tempat {{ $tempat->nama_tempat }}?')"
+                    >
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-card-delete">
+                            <i data-lucide="trash-2"></i>
+                            <span>Hapus</span>
+                        </button>
+                    </form>
+                </div>
+            @endif
+        </div>
+    @empty
+        <div class="tempat-empty">
+            Belum ada data tempat yang terdaftar.
+        </div>
+    @endforelse
+</div>
 @endsection
