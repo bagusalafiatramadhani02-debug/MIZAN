@@ -4,7 +4,7 @@
 @section('header', 'Detail Pendaftaran Kajian')
 
 @section('content')
-    <div class="bento-card">
+    <div class="bento-card pendaftaran-card">
         @if (session('success'))
             <p style="color: green; margin-bottom: 16px;">
                 {{ session('success') }}
@@ -13,15 +13,34 @@
 
         <h2>{{ $pendaftaranKajian->kajian->judul }}</h2>
 
-        <p><strong>Kode booking:</strong> {{ $pendaftaranKajian->kode_booking }}</p>
-        <p><strong>Status:</strong> {{ ucfirst($pendaftaranKajian->status) }}</p>
-        <p><strong>Pemateri:</strong> {{ $pendaftaranKajian->kajian->pemateri }}</p>
-        <p><strong>Tempat:</strong> {{ $pendaftaranKajian->kajian->tempat->nama_tempat }}</p>
-        <p><strong>Waktu:</strong> {{ $pendaftaranKajian->kajian->waktu_mulai->format('d-m-Y H:i') }}</p>
-        <p><strong>Jumlah peserta:</strong> {{ $pendaftaranKajian->jumlah_peserta }}</p>
+        <div class="kajian-card__info-list">
+            <div class="kajian-card__info">
+                <i data-lucide="ticket" aria-hidden="true"></i>
+                <span>Kode booking: {{ $pendaftaranKajian->kode_booking }}</span>
+            </div>
+            <div class="kajian-card__info">
+                <i data-lucide="circle-check" aria-hidden="true"></i>
+                <span>Status: {{ ucfirst($pendaftaranKajian->status) }}</span>
+            </div>
+            <div class="kajian-card__info">
+                <i data-lucide="user-round" aria-hidden="true"></i>
+                <span>Pemateri: {{ $pendaftaranKajian->kajian->pemateri }}</span>
+            </div>
+            <div class="kajian-card__info">
+                <i data-lucide="landmark" aria-hidden="true"></i>
+                <span>Tempat: {{ $pendaftaranKajian->kajian->tempat->nama_tempat }}</span>
+            </div>
+            <div class="kajian-card__info">
+                <i data-lucide="calendar-days" aria-hidden="true"></i>
+                <span>Waktu: {{ $pendaftaranKajian->kajian->waktu_mulai->format('d-m-Y H:i') }}</span>
+            </div>
+            <div class="kajian-card__info">
+                <i data-lucide="users-round" aria-hidden="true"></i>
+                <span>Jumlah peserta: {{ $pendaftaranKajian->jumlah_peserta }}</span>
+            </div>
+        </div>
 
-        <h3 style="margin-top: 24px;">Daftar Peserta</h3>
-
+        <h3 style="margin: 20px 0 4px 0;">Daftar Peserta</h3>
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
             <thead>
                 <tr>
@@ -47,8 +66,9 @@
             </tbody>
         </table>
 
-        <p style="margin-top: 20px;">
-            <a href="{{ route('dashboard') }}">Kembali ke Dashboard</a>
-        </p>
+        <a href="{{ route('dashboard') }}" class="btn-secondary btn-icon">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Kembali ke Dashboard</span>
+        </a>
     </div>
 @endsection

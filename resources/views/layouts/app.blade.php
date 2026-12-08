@@ -16,10 +16,18 @@
         <div class="main-area">
             <header class="topbar">
                 <h1>@yield('header', 'Dashboard')</h1>
-                <div class="user-pill">
-                    <i data-lucide="user-check"></i>
-                    <span>{{ auth()->user()->name ?? 'Tamu' }}</span>
-                </div>
+
+                @auth
+                    <a href="{{ route('profile.show') }}" class="user-pill" title="Lihat Profil">
+                        <i data-lucide="user-check"></i>
+                        <span>{{ auth()->user()->name }}</span>
+                    </a>
+                @else
+                    <div class="user-pill">
+                        <i data-lucide="user"></i>
+                        <span>Tamu</span>
+                    </div>
+                @endauth
             </header>
 
             <main class="content-box">

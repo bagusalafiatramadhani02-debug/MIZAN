@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ValidasiKajianController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
+
 
 // Guest
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,6 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
     Route::get('/kajian', [KajianController::class, 'index'])->name('kajian.index');
+    Route::resource('kajian', KajianController::class)->except(['destroy']);
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/pendaftaran-kajian/{pendaftaranKajian}', [PendaftaranKajianController::class, 'show'])
         ->name('pendaftaran-kajian.show');
 });
