@@ -28,12 +28,12 @@
 
                         <div class="kajian-card__info">
                             <i data-lucide="clock-3" aria-hidden="true"></i>
-                            <span>Pukul {{ $kajian->waktu_mulai->format('H:i') }}</span>
+                            <span>{{ $kajian->waktu_mulai->format('H:i') }}</span>
                         </div>
 
                         <div class="kajian-card__info">
                             <i data-lucide="users-round" aria-hidden="true"></i>
-                            <span>Sisa kuota: {{ $kajian->kuota_tersedia }}</span>
+                            <span>{{ $kajian->kuota_tersedia }}</span>
                         </div>
                     </div>
 
