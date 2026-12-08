@@ -2,66 +2,58 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use App\Models\Tempat;
 
 class TempatController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
         $tempats = Tempat::orderBy('nama_tempat')->get();
 
         return view('tempats.index', compact('tempats'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function create(): View
     {
-        //
+        return view('tempats.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        //
+        $validated = $request->validate([
+            'nama_tempat' => ['required', 'string', 'max:150'],
+            'alamat' => ['required', 'string'],
+        ]);
+
+        Tempat::create($validated);
+
+        return redirect()->route('tempats.index')->with('success', 'Tempat berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Tempat $tempat): View
     {
-        //
+        return view('tempats.edit', compact('tempat'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Tempat $tempat): RedirectResponse
     {
-        //
+        $validated = $request->validate([
+            'nama_tempat' => ['required', 'string', 'max:150'],
+            'alamat' => ['required', 'string'],
+        ]);
+
+        $tempat->update($validated);
+
+        return redirect()->route('tempats.index')->with('success', 'Tempat berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Tempat $tempat): RedirectResponse
     {
-        //
-    }
+        $tempat->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('tempats.index')->with('success', 'Tempat berhasil dihapus.');
     }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\RiwayatPembatalanKajian;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -46,5 +48,15 @@ class Kajian extends Model
     public function riwayatPembatalans(): HasMany
     {
         return $this->hasMany(RiwayatPembatalanKajian::class, 'kajian_id');
+    }
+
+    public function pendaftarans(): HasMany
+    {
+        return $this->hasMany(PendaftaranKajian::class);
+    }
+
+    public function daftarPesertas(): HasMany
+    {
+        return $this->hasMany(DaftarPeserta::class);
     }
 }

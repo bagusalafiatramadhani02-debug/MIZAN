@@ -855,3 +855,417 @@ input:focus, select:focus, textarea:focus {
     font-size: 0.78rem;
     color: #64748b;
 }
+
+/* ================= 7. HALAMAN KAJIAN (1 CLASS UTAMA) ================= */
+.kajian-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Alert notifikasi */
+.kajian-page .alert-ok {
+    background-color: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+}
+
+/* Baris filter & tombol tambah di atas tabel */
+.kajian-page .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.kajian-page .toolbar select {
+    width: auto;
+}
+
+/* Kotak putih pembungkus tabel & form */
+.kajian-page .card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.kajian-page .card-pad {
+    padding: 24px;
+}
+
+/* Tabel daftar & detail kajian */
+.kajian-page .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kajian-page table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.kajian-page th {
+    padding: 13px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background-color: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.kajian-page td {
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.kajian-page tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.kajian-page .judul {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.kajian-page .sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.kajian-page .kanan {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.kajian-page .kosong {
+    text-align: center;
+    padding: 32px 18px;
+    color: var(--text-muted);
+}
+
+/* Badge status kajian */
+.kajian-page .status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.kajian-page .status.disetujui  { background: #ECFDF5; color: var(--accent-primary); }
+.kajian-page .status.pending    { background: #FEF3C7; color: #B45309; }
+.kajian-page .status.ditolak,
+.kajian-page .status.dibatalkan { background: #FEF2F2; color: #DC2626; }
+
+/* Link aksi & tombol */
+.kajian-page .aksi {
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 8px;
+}
+
+.kajian-page .aksi.detail { color: var(--accent-secondary); }
+.kajian-page .aksi.edit   { color: var(--accent-primary); }
+
+.kajian-page .form-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.kajian-page .btn-batal {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+}
+
+.kajian-page .aksi.batal {
+    color: #DC2626;
+}
+
+/* ================= 8. HALAMAN HOME GUEST (1 CLASS UTAMA) ================= */
+.home-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-canvas);
+}
+
+.home-page .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.home-page .navbar {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 14px 0;
+}
+
+.home-page .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.home-page .nav-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+}
+
+.home-page .nav-brand span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0;
+}
+
+.home-page .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-page .btn-outline {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+}
+
+.home-page .btn-outline:hover {
+    background-color: var(--bg-elevated);
+}
+
+.home-page .hero {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 44px 0 40px;
+    text-align: center;
+}
+
+.home-page .hero h1 {
+    margin: 0 auto 10px;
+    max-width: 660px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.home-page .hero-sub {
+    margin: 0 auto 24px;
+    max-width: 580px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.home-page .search-box {
+    max-width: 780px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 10px;
+    background-color: var(--bg-elevated);
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle);
+}
+
+.home-page .main-list {
+    flex: 1;
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+.home-page .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.home-page .list-head h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.home-page .list-head p {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+}
+
+.home-page .reset-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-secondary);
+    text-decoration: none;
+}
+
+.home-page .kajian-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.home-page .kajian-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.home-page .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.home-page .waktu-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background-color: #ECFDF5;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.home-page .waktu-pill svg,
+.home-page .meta-item svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.home-page .kuota-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg-elevated);
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.home-page .kajian-card h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.home-page .meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+.home-page .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-page .meta-alamat {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding-left: 22px;
+}
+
+.home-page .card-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.home-page .card-footer a {
+    width: 100%;
+    text-align: center;
+}
+
+.home-page .empty-box {
+    grid-column: 1 / -1;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.home-page .home-footer {
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    padding: 18px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .home-page .kajian-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .home-page .search-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-page .kajian-grid {
+        grid-template-columns: 1fr;
+    }
+    .home-page .hero h1 {
+        font-size: 25px;
+    }
+}
