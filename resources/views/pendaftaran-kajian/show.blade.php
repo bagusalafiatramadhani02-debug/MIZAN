@@ -59,7 +59,20 @@
                             {{ $peserta->jenis_kelamin }}
                         </td>
                         <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
-                            {{ $peserta->is_hadir ? 'Hadir' : 'Belum hadir' }}
+                            <div class="kehadiran-cell">
+                                <span>{{ $peserta->is_hadir ? 'Hadir' : 'Belum hadir' }}</span>
+
+                                @if (auth()->user()->role_id == 2)
+                                    <form action="{{ route('peserta.kehadiran.toggle', $peserta) }}" method="POST">
+                                        @csrf
+                                        @method('PUT')
+                                        <button type="submit"
+                                            class="btn-action {{ $peserta->is_hadir ? 'btn-delete' : 'btn-olive' }}">
+                                            {{ $peserta->is_hadir ? 'Batalkan hadir' : 'Tandai hadir' }}
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
                         </td>
                     </tr>
                 @endforeach

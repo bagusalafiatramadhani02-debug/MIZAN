@@ -28,10 +28,10 @@
             class="{{ request()->is('pendaftaran-kajian*') ? 'active' : '' }}">
             <i data-lucide="clipboard-list"></i>
             <span>Peserta Kajian</span>
-        <a href="{{ route('tempats.index') }}" class="{{ request()->is('tempats*') ? 'active' : '' }}">
-            <i data-lucide="map-pin"></i>
-            <span>Data Tempat</span>
-        </a>
+            <a href="{{ route('tempats.index') }}" class="{{ request()->is('tempats*') ? 'active' : '' }}">
+                <i data-lucide="map-pin"></i>
+                <span>Data Tempat</span>
+            </a>
     @endif
 
     {{-- MENU KHUSUS PANITIA (role_id = 2) --}}
@@ -48,9 +48,10 @@
             <span>Pendaftaran Kajian</span>
         </a>
 
-        <a href="{{ url('/checkin') }}" class="{{ request()->is('checkin*') ? 'active' : '' }}">
-            <i data-lucide="qr-code"></i>
-            <span>Check-in Peserta</span>
+        <a href="{{ route('pendaftaran-kajian.panitia.index') }}"
+            class="{{ request()->is('peserta-kajian*') ? 'active' : '' }}">
+            <i data-lucide="users-round"></i>
+            <span>Peserta Kajian</span>
         </a>
 
         <a href="{{ url('/pembatalan-kajian') }}" class="{{ request()->is('pembatalan-kajian*') ? 'active' : '' }}">
