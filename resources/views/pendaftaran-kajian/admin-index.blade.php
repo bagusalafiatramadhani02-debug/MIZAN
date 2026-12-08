@@ -33,8 +33,9 @@
                             {{ $pendaftaran->jumlah_peserta }} orang
                         </td>
                         <td style="padding: 12px;">
-                            <a href="{{ route('pendaftaran-kajian.show', $pendaftaran) }}">
-                                Detail
+                            <a href="{{ route('pendaftaran-kajian.show', $pendaftaran) }}" class="btn-card-detail">
+                                <i data-lucide="eye" aria-hidden="true"></i>
+                                <span>Detail</span>
                             </a>
                         </td>
                     </tr>

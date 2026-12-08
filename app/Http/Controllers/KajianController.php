@@ -35,6 +35,39 @@ class KajianController extends Controller
         return view('kajian.index', compact('kajian'));
     }
 
+        public function create(): View
+    {
+        $tempats = Tempat::orderBy('nama_tempat')->get();
+
+        return view('kajian.create', compact('tempats'));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+         $validated = $request->validate([
+            'tempat_id'   => ['required', 'exists:tempats,id'],
+            'judul'       => ['required', 'string', 'max:200'],
+            'pemateri'    => ['required', 'string', 'max:150'],
+            'waktu_mulai' => ['required', 'date', 'after:now'],
+            'kuota_total' => ['required', 'integer', 'min:1'],
+        ], [
+            'waktu_mulai.after' => 'Waktu kajian harus diisi setelah waktu sekarang.',
+        ]);
+
+        Kajian::create([
+            'tempat_id'      => $validated['tempat_id'],
+            'created_by'     => $request->user()->id,
+            'judul'          => $validated['judul'],
+            'pemateri'       => $validated['pemateri'],
+            'waktu_mulai'    => $validated['waktu_mulai'],
+            'kuota_total'    => $validated['kuota_total'],
+            'kuota_tersedia' => $validated['kuota_total'],
+            'status'         => 'pending',
+        ]);
+
+        return redirect()->route('kajian.index')->with('success', 'Kajian berhasil dibuat dan menunggu validasi Admin.');
+    }
+
         public function show(Request $request, Kajian $kajian): View
     {
         $user = $request->user();

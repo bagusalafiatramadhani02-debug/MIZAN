@@ -29,7 +29,7 @@
         @if (auth()->check() && (int) auth()->user()->role_id === 2)
             <a href="{{ route('kajian.create') }}" class="btn-olive">
                 <i data-lucide="plus"></i>
-                <span>Buat Kajian (T3)</span>
+                <span>Buat Kajian</span>
             </a>
         @endif
     </div>
@@ -71,7 +71,7 @@
 
                                 @if (
                                     auth()->check() &&
-                                    in_array((int) auth()->user()->role_id, [1, 2], true) &&
+                                    in_array((int) auth()->user()->role_id, [2], true) &&
                                     in_array($k->status, ['pending', 'ditolak'], true)
                                 )
                                     <a class="btn-card-edit" href="{{ route('kajian.edit', $k->id) }}" class="aksi edit">Edit</a>
