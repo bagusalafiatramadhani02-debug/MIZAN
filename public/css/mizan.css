@@ -1227,3 +1227,58 @@ a.user-pill {
 .pendaftaran-card > a.btn-secondary.btn-icon {
     margin-top: 12px;
 }
+/* --- Tombol Aksi Tabel & Card (Seragam dengan Users & Role) --- */
+.btn-card-detail,
+.btn-card-edit,
+.btn-card-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-card-detail {
+    color: #047857;
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+}
+
+.btn-card-detail:hover {
+    background-color: #D1FAE5;
+    border-color: #6EE7B7;
+}
+
+.btn-card-edit {
+    color: #2563EB;
+    background-color: #FFFFFF;
+    border: 1px solid #BFDBFE;
+}
+
+.btn-card-edit:hover {
+    background-color: #EFF6FF;
+}
+
+.btn-card-delete {
+    color: #DC2626;
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+}
+
+.btn-card-delete:hover {
+    background-color: #FEE2E2;
+}
+
+.btn-card-detail svg,
+.btn-card-edit svg,
+.btn-card-delete svg {
+    width: 13px;
+    height: 13px;
+}
