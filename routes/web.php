@@ -8,6 +8,8 @@ use App\Http\Controllers\PendaftaranKajianController;
 use App\Http\Controllers\KajianController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
+
 
 // Guest
 Route::get('/', function () {
@@ -28,6 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
     Route::resource('kajian', KajianController::class)->except(['destroy']);
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/pendaftaran-kajian/{pendaftaranKajian}', [PendaftaranKajianController::class, 'show'])
         ->name('pendaftaran-kajian.show');
 });
