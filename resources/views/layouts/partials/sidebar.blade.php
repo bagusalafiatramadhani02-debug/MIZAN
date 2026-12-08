@@ -1,7 +1,6 @@
 <aside class="sidebar">
-    <div class="sidebar-logo">
-        MIZAN
-        <span>Sistem Manajemen Kajian</span>
+    <div class="sidebar-brand">
+    <div class="sidebar-brand-arabic">ميزان</div>
     </div>
 
     <a href="{{ url('/dashboard') }}" class="{{ request()->is('dashboard') ? 'active' : '' }}">
@@ -22,6 +21,10 @@
         </a>
         <a href="{{ url('/kajian') }}" class="{{ request()->is('kajian*') ? 'active' : '' }}">
             <i data-lucide="calendar-days"></i>
+            <span>Kelola Kajian</span>
+        </a>
+        <a href="{{ route('validasi.index') }}" class="{{ request()->is('validasi-kajian*') ? 'active' : '' }}">
+            <i data-lucide="shield-check"></i>
             <span>Validasi Kajian</span>
         </a>
         <a href="{{ route('pendaftaran-kajian.admin.index') }}"
@@ -38,14 +41,9 @@
     @if (auth()->check() && auth()->user()->role_id == 2)
         <div class="menu-label">Panitia Kajian</div>
 
-        <a href="{{ url('/kajians') }}" class="{{ request()->is('kajians*') ? 'active' : '' }}">
+        <a href="{{ url('/kajian') }}" class="{{ request()->is('kajian*') ? 'active' : '' }}">
             <i data-lucide="calendar-days"></i>
             <span>Kelola Kajian</span>
-        </a>
-
-        <a href="{{ url('/pendaftaran-kajian') }}" class="{{ request()->is('pendaftaran-kajian*') ? 'active' : '' }}">
-            <i data-lucide="clipboard-list"></i>
-            <span>Pendaftaran Kajian</span>
         </a>
 
         <a href="{{ route('pendaftaran-kajian.panitia.index') }}"
