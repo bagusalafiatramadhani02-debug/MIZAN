@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Validasi Kajian - MIZAN')
-@section('header', 'Validasi Kajian (T4)')
+@section('header', 'Validasi Kajian')
 
 @section('content')
 <div class="kajian-page">
