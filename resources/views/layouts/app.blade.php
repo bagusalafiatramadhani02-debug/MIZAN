@@ -11,11 +11,17 @@
 </head>
 <body>
     <div class="app-wrapper">
+        <input type="checkbox" id="sidebar-toggle" hidden>
         @include('layouts.partials.sidebar')
 
         <div class="main-area">
             <header class="topbar">
-                <h1>@yield('header', 'Dashboard')</h1>
+                <div class="topbar-left" style="display: flex; align-items: center; gap: 12px;">
+                    <label for="sidebar-toggle" class="btn-toggle-sidebar" title="Sembunyikan/Tampilkan Sidebar" style="margin: 0;">
+                        <i data-lucide="panel-left"></i>
+                    </label>
+                    <h1>@yield('header', 'Dashboard')</h1>
+                </div>
 
                 @auth
                     <a href="{{ route('profile.show') }}" class="user-pill" title="Lihat Profil">
