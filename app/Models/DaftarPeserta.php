@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class DaftarPeserta extends Model
 {
@@ -30,5 +31,10 @@ class DaftarPeserta extends Model
     public function kajian(): BelongsTo
     {
         return $this->belongsTo(Kajian::class);
+    }
+
+    public function checkin(): HasOne
+    {
+        return $this->hasOne(CheckinKajian::class, 'daftar_peserta_id');
     }
 }

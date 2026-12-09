@@ -131,9 +131,7 @@ class PendaftaranKajianController extends Controller
                 || (int) $pendaftaranKajian->user_id === (int) Auth::id(),
             403
         );
-
-        $pendaftaranKajian->load(['kajian.tempat', 'peserta']);
-
+        $pendaftaranKajian->load(['kajian.tempat', 'peserta.checkin']);
         return view('pendaftaran-kajian.show', compact('pendaftaranKajian'));
     }
 
@@ -159,11 +157,22 @@ class PendaftaranKajianController extends Controller
     }
 
 
-    public function toggleAttendance(DaftarPeserta $peserta): RedirectResponse
+    public function checkIn(DaftarPeserta $peserta): RedirectResponse
     {
-        $peserta->is_hadir = ! $peserta->is_hadir;
-        $peserta->save();
+        if ($peserta->checkin()->exists()) {
+            return back()->with('error', 'Peserta sudah check-in.');
+        }
 
-        return back()->with('success', 'Status kehadiran berhasil diperbarui.');
+        DB::transaction(function () use ($peserta): void {
+            $peserta->checkin()->create([
+                'petugas_id' => Auth::id(),
+            ]);
+
+            $peserta->update([
+                'is_hadir' => true,
+            ]);
+        });
+
+        return back()->with('success', 'Check-in peserta berhasil.');
     }
 }

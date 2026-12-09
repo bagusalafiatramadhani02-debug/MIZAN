@@ -22,6 +22,7 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
+    Route::resource('kajians', KajianController::class)->except(['destroy']);
 });
 
 Route::middleware('auth')->group(function () {
@@ -37,15 +38,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin,panitia'])->group(function () {
-    Route::get('/kajian/{kajian}/batal', [KajianController::class, 'batalForm'])->name('kajian.batal.form');
-    Route::get('/kajian/create', [KajianController::class, 'create'])->name('kajian.create');
-    Route::post('/kajian/create', [KajianController::class, 'store'])->name('kajian.store');
-    Route::get('/kajian/{kajian}/edit', [KajianController::class, 'edit'])->name('kajian.edit');
-    Route::post('/kajian/{kajian}/edit', [KajianController::class, 'update'])->name('kajian.update');
-    Route::get('/kajian/{kajian}', [KajianController::class, 'show'])->name('kajian.show');
+    Route::resource('kajian', KajianController::class)->except(['destroy']);
+    Route::get('/kajian/{kajian}/batal', [KajianController::class, 'formBatal'])->name('kajian.batal.form');
     Route::post('/kajian/{kajian}/batal', [KajianController::class, 'batal'])->name('kajian.batal');
-    Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
-    ->name('pendaftaran-kajian.admin.index');
+    Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])->name('pendaftaran-kajian.admin.index');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -101,4 +97,8 @@ Route::middleware(['auth', 'role:panitia'])->group(function () {
         PendaftaranKajianController::class,
         'toggleAttendance',
     ])->name('peserta.kehadiran.toggle');
+    Route::post('/peserta-kajian/peserta/{peserta}/checkin', [
+        PendaftaranKajianController::class,
+        'checkIn',
+    ])->name('peserta.checkin.store');
 });

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/mizan.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/mizan.css') }}?v={{ filemtime(public_path('css/mizan.css')) }}">
 </head>
 <body>
     <div class="app-wrapper">
@@ -17,9 +17,9 @@
 
         <div class="main-area">
             <header class="topbar">
-                <div class="topbar-left" style="display: flex; align-items: center; gap: 12px;">
-                    <label for="sidebar-toggle" class="btn-toggle-sidebar" title="Sembunyikan/Tampilkan Sidebar" style="margin: 0;">
-                        <i data-lucide="panel-left"></i>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <label for="sidebar-toggle" class="btn-toggle-sidebar" title="Sembunyikan / Tampilkan Sidebar">
+                        <i data-lucide="panel-left" width="18" height="18"></i>
                     </label>
                     <h1>@yield('header', 'Dashboard')</h1>
                 </div>

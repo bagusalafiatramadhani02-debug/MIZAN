@@ -15,6 +15,7 @@
         {{ session('success') }}
     </div>
 @endif
+
 <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 28px;">
     {{-- Header Card --}}
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px;">

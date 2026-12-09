@@ -14,7 +14,7 @@
     @endif
 
     <div class="toolbar">
-        @if (auth()->check() && (int) auth()->user()->role_id === 1)
+        @if (auth()->check() && in_array((int) auth()->user()->role_id, [1, 2], true))
             <form action="{{ route('kajian.index') }}" method="GET">
                 <select name="status" onchange="this.form.submit()">
                     <option value="">Semua Status</option>
@@ -43,7 +43,7 @@
                         <th>Tempat</th>
                         <th>Waktu Mulai</th>
                         <th>Kuota</th>
-                        @if (in_array((int) auth()->user()->role_id, [1, 2], true))
+                        @if (auth()->check() && in_array((int) auth()->user()->role_id, [1, 2], true))
                             <th>Status</th>
                         @endif
                         <th class="kanan">Aksi</th>
@@ -60,35 +60,40 @@
                             <td>{{ $k->waktu_mulai?->format('d M Y, H:i') }}</td>
                             <td>{{ $k->kuota_tersedia }} / {{ $k->kuota_total }}</td>
 
-                            @if (in_array((int) auth()->user()->role_id, [1, 2], true))
+                            @if (auth()->check() && in_array((int) auth()->user()->role_id, [1, 2], true))
                                 <td>
                                     <span class="status {{ $k->status }}">{{ ucfirst($k->status) }}</span>
                                 </td>
                             @endif
 
                             <td class="kanan">
-                                <a class="btn-card-edit" href="{{ route('kajian.show', $k->id) }}" class="aksi detail">Detail</a>
+                                <div class="action-group">
+                                    <a href="{{ route('kajian.show', $k->id) }}" class="btn-card-detail">Detail</a>
 
-                                @if (
-                                    auth()->check() &&
-                                    in_array((int) auth()->user()->role_id, [2], true) &&
-                                    in_array($k->status, ['pending', 'ditolak'], true)
-                                )
-                                    <a class="btn-card-edit" href="{{ route('kajian.edit', $k->id) }}" class="aksi edit">Edit</a>
-                                @endif
-                                @if (
-                                    auth()->check() &&
-                                    (int) auth()->user()->role_id === 2 &&
-                                    (int) $k->created_by === (int) auth()->id() &&
-                                    in_array($k->status, ['pending', 'disetujui'], true)
-                                )
-                                    <a class="btn-card-delete" href="{{ route('kajian.batal.form', $k->id) }}" class="aksi batal">Batalkan</a>
-                                @endif
+                                    @if (
+                                        auth()->check() &&
+                                        (int) auth()->user()->role_id === 2 &&
+                                        in_array($k->status, ['pending', 'ditolak'], true)
+                                    )
+                                        <a href="{{ route('kajian.edit', $k->id) }}" class="btn-card-edit">Edit</a>
+                                    @endif
+
+                                    @if (
+                                        auth()->check() &&
+                                        (int) auth()->user()->role_id === 2 &&
+                                        (int) $k->created_by === (int) auth()->id() &&
+                                        in_array($k->status, ['pending', 'disetujui'], true)
+                                    )
+                                        <a href="{{ route('kajian.batal.form', $k->id) }}" class="btn-card-delete">Batalkan</a>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="kosong">Belum ada data kajian.</td>
+                            <td colspan="{{ auth()->check() && in_array((int) auth()->user()->role_id, [1, 2], true) ? 6 : 5 }}" class="kosong">
+                                Belum ada data kajian.
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
