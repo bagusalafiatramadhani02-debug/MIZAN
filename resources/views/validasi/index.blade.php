@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Validasi Kajian - MIZAN')
-@section('header', 'Validasi Kajian (T4)')
+@section('header', 'Validasi Kajian')
 
 @section('content')
 <div class="kajian-page">
@@ -47,18 +47,18 @@
                             </td>
                             <td>{{ $k->creator->name ?? '-' }}</td>
                             <td>
-                                <form action="{{ route('validasi.store', $k->id) }}" method="POST" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                <form action="{{ route('validasi.store', $k->id) }}" method="POST" style="display:flex; gap:8px; align-items:center; flex-wrap:nowrap;">
                                     @csrf
                                     <input
                                         type="text"
                                         name="catatan"
                                         placeholder="Catatan (wajib jika ditolak)"
-                                        style="width:220px;"
+                                        style="width:200px; min-width:160px;"
                                     >
-                                    <button type="submit" name="status_keputusan" value="disetujui" class="btn-olive">
+                                    <button type="submit" name="status_keputusan" value="disetujui" class="btn-olive" style="width:auto; white-space:nowrap; flex-shrink:0;">
                                         Setujui
                                     </button>
-                                    <button type="submit" name="status_keputusan" value="ditolak" class="btn-logout" style="width:auto; padding:10px 14px;">
+                                    <button type="submit" name="status_keputusan" value="ditolak" class="btn-logout" style="width:auto; padding:10px 14px; white-space:nowrap; flex-shrink:0;">
                                         Tolak
                                     </button>
                                 </form>
