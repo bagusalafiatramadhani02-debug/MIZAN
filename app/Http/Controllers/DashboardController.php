@@ -24,7 +24,9 @@ class DashboardController extends Controller
             return view('dashboard.panitia', [
                 'totalTempat'   => DB::table('tempats')->count(),
                 'totalKajian'   => DB::table('kajians')->count(),
-                'kajianPending' => DB::table('kajians')->where('status', 'pending')->count(),
+                'kajianPending' => DB::table('kajians')
+                    ->where('status', 'pending')
+                    ->where('created_by', $user->id)->count(),
                 'totalPeserta'  => DB::table('daftar_pesertas')->count(),
             ]);
         }
@@ -32,9 +34,9 @@ class DashboardController extends Controller
         return view('dashboard.jamaah', [
             'kajianTersedia' => DB::table('kajians')->where('status', 'disetujui')->count(),
             'tiketAktif'     => DB::table('pendaftaran_kajians')
-                                    ->where('user_id', $user->id)
-                                    ->where('status', 'aktif')
-                                    ->count(),
+                ->where('user_id', $user->id)
+                ->where('status', 'aktif')
+                ->count(),
         ]);
     }
 }
