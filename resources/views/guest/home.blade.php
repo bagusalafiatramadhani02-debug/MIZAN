@@ -24,6 +24,7 @@
                     <a href="{{ route('register') }}" class="btn-olive">Daftar Jamaah</a>
                 @endauth
             </nav>
+            @include('layouts.partials.info-footer')
         </div>
     </header>
 
