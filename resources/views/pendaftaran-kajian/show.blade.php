@@ -11,6 +11,12 @@
             </p>
         @endif
 
+        @if (session('error'))
+            <p style="color: red; margin-bottom: 16px;">
+                {{ session('error') }}
+            </p>
+        @endif
+
         <h2>{{ $pendaftaranKajian->kajian->judul }}</h2>
 
         <div class="kajian-card__info-list">
@@ -60,6 +66,7 @@
                         </td>
                         <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
                             <div class="kehadiran-cell">
+<<<<<<< HEAD
                                 <span>{{ $peserta->is_hadir ? 'Hadir' : 'Belum hadir' }}</span>
 
                                 @if (auth()->user()->role_id == 2)
@@ -71,6 +78,24 @@
                                             {{ $peserta->is_hadir ? 'Batalkan hadir' : 'Tandai hadir' }}
                                         </button>
                                     </form>
+=======
+                                @if ($peserta->checkin)
+                                    <span>
+                                        Sudah check in pada :
+                                        {{ $peserta->checkin->waktu_checkin->format('d-m-Y H:i') }}
+                                    </span>
+                                @else
+                                    <span>Belum</span>
+
+                                    @if ((int) auth()->user()->role_id === 2)
+                                        <form action="{{ route('peserta.checkin.store', $peserta) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn-action btn-olive">
+                                                Check-in
+                                            </button>
+                                        </form>
+                                    @endif
+>>>>>>> b0bbc361b3fc1720c8d2680cf5667e79c8e3af8a
                                 @endif
                             </div>
                         </td>

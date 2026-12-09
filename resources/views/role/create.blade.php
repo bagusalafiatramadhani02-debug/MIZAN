@@ -20,9 +20,12 @@
     @if ($errors->any())
         <div class="alert-danger">
             <ul class="error-list">
+<<<<<<< HEAD
     @if ($errors->any())
         <div>
             <ul>
+=======
+>>>>>>> b0bbc361b3fc1720c8d2680cf5667e79c8e3af8a
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -74,6 +77,7 @@
         </div>
     </form>
 </div>
+<<<<<<< HEAD
 @endsection
     <form action="{{ route('role.store') }}" method="POST">
         @csrf
@@ -113,3 +117,6 @@
         </div>
     </form>
 @endsection
+=======
+@endsection
+>>>>>>> b0bbc361b3fc1720c8d2680cf5667e79c8e3af8a

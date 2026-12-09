@@ -35,7 +35,7 @@ class KajianController extends Controller
         return view('kajian.index', compact('kajian'));
     }
 
-    public function create(): View
+        public function create(): View
     {
         $tempats = Tempat::orderBy('nama_tempat')->get();
 
@@ -44,7 +44,7 @@ class KajianController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
+         $validated = $request->validate([
             'tempat_id'   => ['required', 'exists:tempats,id'],
             'judul'       => ['required', 'string', 'max:200'],
             'pemateri'    => ['required', 'string', 'max:150'],
@@ -68,7 +68,7 @@ class KajianController extends Controller
         return redirect()->route('kajian.index')->with('success', 'Kajian berhasil dibuat dan menunggu validasi Admin.');
     }
 
-    public function show(Request $request, Kajian $kajian): View
+        public function show(Request $request, Kajian $kajian): View
     {
         $user = $request->user();
 
@@ -90,7 +90,7 @@ class KajianController extends Controller
         return view('kajian.detail', compact('kajian'));
     }
 
-    public function edit(Kajian $kajian): View|RedirectResponse
+        public function edit(Kajian $kajian): View|RedirectResponse
     {
         if (! in_array($kajian->status, ['pending', 'ditolak'], true)) {
             return redirect()->route('kajian.index')->with('error', 'Kajian yang sudah disetujui atau dibatalkan tidak dapat diedit.');
@@ -128,7 +128,7 @@ class KajianController extends Controller
         return redirect()->route('kajian.index')->with('success', 'Kajian berhasil diperbarui dan diajukan ulang untuk validasi.');
     }
 
-    public function batalForm(Kajian $kajian): View|RedirectResponse
+        public function batalForm(Kajian $kajian): View|RedirectResponse
     {
         if (! in_array($kajian->status, ['pending', 'disetujui'], true)) {
             return redirect()->route('kajian.index')->with('error', 'Kajian ini tidak dapat dibatalkan.');
@@ -137,7 +137,7 @@ class KajianController extends Controller
         return view('kajian.batal', compact('kajian'));
     }
 
-    public function batal(Request $request, Kajian $kajian): RedirectResponse
+        public function batal(Request $request, Kajian $kajian): RedirectResponse
     {
         if (! in_array($kajian->status, ['pending', 'disetujui'], true)) {
             return redirect()->route('kajian.index')->with('error', 'Kajian ini tidak dapat dibatalkan.');
