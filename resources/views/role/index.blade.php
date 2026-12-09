@@ -1,10 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Kelola Role - MIZAN')
-<<<<<<< HEAD
-=======
 @section('header', 'Kelola Role')
->>>>>>> b0bbc361b3fc1720c8d2680cf5667e79c8e3af8a
 
 @section('content')
 @if (session('error'))
@@ -18,10 +15,7 @@
         {{ session('success') }}
     </div>
 @endif
-<<<<<<< HEAD
 
-=======
->>>>>>> b0bbc361b3fc1720c8d2680cf5667e79c8e3af8a
 <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 28px;">
     {{-- Header Card --}}
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px;">
