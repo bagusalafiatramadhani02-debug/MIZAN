@@ -29,9 +29,11 @@ h1, h2, h3, .sidebar-logo, .stat-value {
 /* ================= 1. HALAMAN TAMU (REGISTER & LOGIN) ================= */
 body.guest-body {
     min-height: 100vh;
-    padding: 28px 16px;
-    display: flex;
-    justify-content: center;
+    padding: 28px 16px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
     align-items: center;
     background-color: var(--bg-canvas);
     background-image:
@@ -40,13 +42,22 @@ body.guest-body {
 }
 
 .guest-card {
+    grid-row: 1;
     width: 100%;
     max-width: 430px;
+    margin: 0;
     padding: 36px 32px;
     border-radius: 14px;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+body.guest-body > .app-footer {
+    grid-row: 2;
+    width: calc(100% + 32px);
+    justify-self: center;
+    margin-top: 0;
 }
 
 .brand {
@@ -307,8 +318,9 @@ input:focus, select:focus, textarea:focus {
 .content-box {
     flex: 1;
     width: 100%;
-    padding: 26px 28px;
     max-width: 1200px;
+    margin: 0 auto;
+    padding: 26px 28px;
 }
 
 .app-footer {
@@ -1752,3 +1764,85 @@ a.user-pill {
     margin: 0 0 0 auto;
 }
 
+/* --- Toggle Sidebar Tanpa JavaScript --- */
+.btn-toggle-sidebar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-toggle-sidebar:hover {
+    background: #f1f5f9;
+}
+
+.sidebar {
+    transition: width 0.25s ease, padding 0.25s ease, opacity 0.2s ease;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Saat checkbox dicentang (tombol diklik), sembunyikan sidebar */
+#sidebar-toggle:checked ~ .sidebar {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-right: none;
+    opacity: 0;
+}
+
+/* Jika .main-area memakai margin-left tetap, nol-kan juga saat sidebar tertutup */
+#sidebar-toggle:checked ~ .main-area {
+    margin-left: 0;
+    width: 100%;
+.footer-copy,
+.footer-share {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.share-icon {
+    width: 40px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #e9ecef;
+    color: #64748b;
+}
+
+.share-icon i {
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .app-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+    }
+
+    .footer-share {
+        align-self: flex-end;
+    }
+
+    body.guest-body {
+        flex-direction: column;
+    }
+
+    .guest-card {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
+}
