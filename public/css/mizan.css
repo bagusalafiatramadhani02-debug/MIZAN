@@ -29,9 +29,11 @@ h1, h2, h3, .sidebar-logo, .stat-value {
 /* ================= 1. HALAMAN TAMU (REGISTER & LOGIN) ================= */
 body.guest-body {
     min-height: 100vh;
-    padding: 28px 16px;
-    display: flex;
-    justify-content: center;
+    padding: 28px 16px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
     align-items: center;
     background-color: var(--bg-canvas);
     background-image:
@@ -40,13 +42,22 @@ body.guest-body {
 }
 
 .guest-card {
+    grid-row: 1;
     width: 100%;
     max-width: 430px;
+    margin: 0;
     padding: 36px 32px;
     border-radius: 14px;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+body.guest-body > .app-footer {
+    grid-row: 2;
+    width: calc(100% + 32px);
+    justify-self: center;
+    margin-top: 0;
 }
 
 .brand {
@@ -1752,3 +1763,45 @@ a.user-pill {
     margin: 0 0 0 auto;
 }
 
+.footer-copy,
+.footer-share {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.share-icon {
+    width: 40px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #e9ecef;
+    color: #64748b;
+}
+
+.share-icon i {
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .app-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+    }
+
+    .footer-share {
+        align-self: flex-end;
+    }
+
+    body.guest-body {
+        flex-direction: column;
+    }
+
+    .guest-card {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
