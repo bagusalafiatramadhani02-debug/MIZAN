@@ -1752,3 +1752,43 @@ a.user-pill {
     margin: 0 0 0 auto;
 }
 
+/* --- Toggle Sidebar Tanpa JavaScript --- */
+.btn-toggle-sidebar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-toggle-sidebar:hover {
+    background: #f1f5f9;
+}
+
+.sidebar {
+    transition: width 0.25s ease, padding 0.25s ease, opacity 0.2s ease;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Saat checkbox dicentang (tombol diklik), sembunyikan sidebar */
+#sidebar-toggle:checked ~ .sidebar {
+    width: 0;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    border-right: none;
+    opacity: 0;
+}
+
+/* Jika .main-area memakai margin-left tetap, nol-kan juga saat sidebar tertutup */
+#sidebar-toggle:checked ~ .main-area {
+    margin-left: 0;
+    width: 100%;
+}
