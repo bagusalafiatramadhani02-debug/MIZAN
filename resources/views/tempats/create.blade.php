@@ -10,15 +10,8 @@
 
             <div style="margin-bottom: 16px;">
                 <label for="nama_tempat">Nama Tempat</label>
-                <input
-                    type="text"
-                    id="nama_tempat"
-                    name="nama_tempat"
-                    value="{{ old('nama_tempat') }}"
-                    maxlength="150"
-                    required
-                    style="display: block; width: 100%; padding: 10px; margin-top: 6px;"
-                >
+                <input type="text" id="nama_tempat" name="nama_tempat" value="{{ old('nama_tempat') }}" maxlength="150"
+                    required style="display: block; width: 100%; padding: 10px; margin-top: 6px;">
                 @error('nama_tempat')
                     <p style="color: red;">{{ $message }}</p>
                 @enderror
@@ -26,20 +19,14 @@
 
             <div style="margin-bottom: 16px;">
                 <label for="alamat">Alamat</label>
-                <textarea
-                    id="alamat"
-                    name="alamat"
-                    rows="4"
-                    required
-                    style="display: block; width: 100%; padding: 10px; margin-top: 6px;"
-                >{{ old('alamat') }}</textarea>
+                <textarea id="alamat" name="alamat" rows="4" required
+                    style="display: block; width: 100%; padding: 10px; margin-top: 6px;">{{ old('alamat') }}</textarea>
                 @error('alamat')
                     <p style="color: red;">{{ $message }}</p>
                 @enderror
             </div>
-
-            <button type="submit">Simpan</button>
-            <a href="{{ route('tempats.index') }}">Batal</a>
+            <button type="submit" class="btn-card-save">Simpan</button>
+            <a href="{{ route('tempats.index') }}" class="btn-card-delete">Batal</a>
         </form>
     </div>
 @endsection
