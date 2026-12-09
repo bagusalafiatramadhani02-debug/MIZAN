@@ -1803,6 +1803,7 @@ a.user-pill {
 #sidebar-toggle:checked ~ .main-area {
     margin-left: 0;
     width: 100%;
+}
 .footer-copy,
 .footer-share {
     display: flex;
@@ -1845,4 +1846,330 @@ a.user-pill {
         margin-bottom: auto;
     }
 }
+/* =========================================
+   HALAMAN PROFIL SAYA - FRESHA CLEAN STYLE
+   ========================================= */
+.mizan-profile-wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+.mizan-alert-success {
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mizan-alert-success svg,
+.mizan-alert-success i {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.mizan-alert-danger {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+}
+
+.mizan-alert-danger ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.mizan-profile-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.mizan-card {
+    background: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Kolom Kiri: Kartu Ringkasan Akun */
+.mizan-summary-card {
+    padding: 28px 24px 20px;
+    text-align: center;
+}
+
+.mizan-avatar-box {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 14px;
+}
+
+.mizan-avatar-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.mizan-avatar-badge {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #047857;
+    color: #ffffff;
+    border: 2.5px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(4, 120, 87, 0.3);
+}
+
+.mizan-avatar-badge svg,
+.mizan-avatar-badge i {
+    width: 13px;
+    height: 13px;
+}
+
+.mizan-summary-name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.mizan-summary-role {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #047857;
+}
+
+.mizan-summary-divider {
+    border: 0;
+    border-top: 1px solid #F1F5F9;
+    margin: 20px 0;
+}
+
+.mizan-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.mizan-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mizan-meta-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.mizan-meta-value {
+    font-size: 13.5px;
+    color: #4B5563;
+    word-break: break-word;
+}
+
+.mizan-logout-form {
+    margin: 0;
+}
+
+.mizan-logout-link {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 6px 0 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6B7280;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.mizan-logout-link:hover {
+    color: #DC2626;
+}
+
+/* Kolom Kanan: Kartu Modular Bertumpuk */
+.mizan-right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mizan-section-card {
+    padding: 24px 28px;
+}
+
+.mizan-section-head {
+    margin-bottom: 18px;
+}
+
+.mizan-section-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.mizan-section-desc {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.mizan-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.mizan-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mizan-field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.mizan-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.mizan-field-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #D1D5DB;
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: #111827;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mizan-field-input:focus {
+    border-color: #047857;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+}
+
+.mizan-field-input-pw {
+    padding-right: 40px;
+}
+
+.mizan-pw-toggle {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #9CA3AF;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+}
+
+.mizan-pw-toggle:hover {
+    color: #111827;
+    background: #F3F4F6;
+}
+
+.mizan-pw-toggle svg,
+.mizan-pw-toggle i {
+    width: 16px;
+    height: 16px;
+}
+
+.mizan-action-card {
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.mizan-action-note {
+    margin: 0;
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.mizan-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    white-space: nowrap;
+    background: #047857;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+}
+
+.mizan-btn-primary:hover {
+    background: #065F46;
+}
+
+.mizan-btn-primary svg,
+.mizan-btn-primary i {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 900px) {
+    .mizan-profile-grid,
+    .mizan-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mizan-action-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .mizan-btn-primary {
+        justify-content: center;
+    }
 }
