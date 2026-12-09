@@ -45,7 +45,7 @@ Route::middleware(['auth', 'role:admin,panitia'])->group(function () {
     Route::get('/kajian/{kajian}', [KajianController::class, 'show'])->name('kajian.show');
     Route::post('/kajian/{kajian}/batal', [KajianController::class, 'batal'])->name('kajian.batal');
     Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])
-    ->name('pendaftaran-kajian.admin.index');
+        ->name('pendaftaran-kajian.admin.index');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -75,8 +75,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::resource('tempats', TempatController::class)
         ->except(['index', 'show']);
-
-
 });
 
 Route::middleware(['auth', 'role:jamaah'])->group(function () {
@@ -91,14 +89,14 @@ Route::middleware(['auth', 'role:jamaah'])->group(function () {
 
     Route::get('/pendaftaran-saya', [PendaftaranKajianController::class, 'tiket'])
         ->name('pendaftaran-saya.index');
-    });
+});
 
 Route::middleware(['auth', 'role:panitia'])->group(function () {
     Route::get('/peserta-kajian', [PendaftaranKajianController::class, 'adminIndex'])
         ->name('pendaftaran-kajian.panitia.index');
 
-    Route::put('/peserta-kajian/peserta/{peserta}/kehadiran', [
+    Route::post('/peserta-kajian/peserta/{peserta}/checkin', [
         PendaftaranKajianController::class,
-        'toggleAttendance',
-    ])->name('peserta.kehadiran.toggle');
+        'checkIn',
+    ])->name('peserta.checkin.store');
 });

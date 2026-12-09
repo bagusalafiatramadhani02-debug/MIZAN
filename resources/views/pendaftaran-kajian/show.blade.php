@@ -11,6 +11,12 @@
             </p>
         @endif
 
+        @if (session('error'))
+            <p style="color: red; margin-bottom: 16px;">
+                {{ session('error') }}
+            </p>
+        @endif
+
         <h2>{{ $pendaftaranKajian->kajian->judul }}</h2>
 
         <div class="kajian-card__info-list">
@@ -60,17 +66,22 @@
                         </td>
                         <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
                             <div class="kehadiran-cell">
-                                <span>{{ $peserta->is_hadir ? 'Hadir' : 'Belum hadir' }}</span>
+                                @if ($peserta->checkin)
+                                    <span>
+                                        Sudah check in pada :
+                                        {{ $peserta->checkin->waktu_checkin->format('d-m-Y H:i') }}
+                                    </span>
+                                @else
+                                    <span>Belum</span>
 
-                                @if (auth()->user()->role_id == 2)
-                                    <form action="{{ route('peserta.kehadiran.toggle', $peserta) }}" method="POST">
-                                        @csrf
-                                        @method('PUT')
-                                        <button type="submit"
-                                            class="btn-action {{ $peserta->is_hadir ? 'btn-delete' : 'btn-olive' }}">
-                                            {{ $peserta->is_hadir ? 'Batalkan hadir' : 'Tandai hadir' }}
-                                        </button>
-                                    </form>
+                                    @if ((int) auth()->user()->role_id === 2)
+                                        <form action="{{ route('peserta.checkin.store', $peserta) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn-action btn-olive">
+                                                Check-in
+                                            </button>
+                                        </form>
+                                    @endif
                                 @endif
                             </div>
                         </td>
