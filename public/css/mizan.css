@@ -318,8 +318,9 @@ input:focus, select:focus, textarea:focus {
 .content-box {
     flex: 1;
     width: 100%;
-    padding: 26px 28px;
     max-width: 1200px;
+    margin: 0 auto;
+    padding: 26px 28px;
 }
 
 .app-footer {
