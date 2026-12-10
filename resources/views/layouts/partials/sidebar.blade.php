@@ -46,14 +46,9 @@
             <span>Kelola Kajian</span>
         </a>
 
-        <a href="{{ url('/checkin') }}" class="{{ request()->is('checkin*') ? 'active' : '' }}">
+        <a href="{{ route('pendaftaran-kajian.panitia.index') }}" class="{{ request()->is('peserta-kajian*') ? 'active' : '' }}">
             <i data-lucide="qr-code"></i>
             <span>Check-in Peserta</span>
-        </a>
-
-        <a href="{{ url('/pembatalan-kajian') }}" class="{{ request()->is('pembatalan-kajian*') ? 'active' : '' }}">
-            <i data-lucide="history"></i>
-            <span>Pembatalan Kajian</span>
         </a>
 
         <a href="{{ route('tempats.index') }}" class="{{ request()->is('tempats*') ? 'active' : '' }}">

@@ -54,14 +54,18 @@ class RoleController extends Controller
         return redirect()->route('role.index')->with('success', 'Role baru berhasil ditambahkan.');
     }
 
-    public function edit(Role $role): View
+    public function edit(Role $role)
     {
+        if (in_array($role->name, ['admin', 'panitia', 'jamaah'], true)) {
+            return redirect()->route('role.index')->with('error', 'Role bawaan sistem tidak dapat diedit.');
+        }
 
         return view('role.edit', compact('role'));
     }
 
     public function update(Request $request, Role $role): RedirectResponse
     {
+
         $validated = $this->validateRole($request, $role);
 
         $role->update($validated);
@@ -72,7 +76,7 @@ class RoleController extends Controller
     public function delete(Role $role): RedirectResponse
     {
 
-        if (in_array($role->name, [Role::ADMIN, Role::PANITIA, Role::JAMAAH], true)) {
+        if (in_array($role->name, ['admin', 'panitia', 'jamaah'], true)) {
             return redirect()->route('role.index')->with('error', 'Role bawaan sistem tidak dapat dihapus.');
         }
 
