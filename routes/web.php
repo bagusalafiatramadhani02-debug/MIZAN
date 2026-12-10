@@ -22,7 +22,6 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
-    Route::resource('kajians', KajianController::class)->except(['destroy']);
 });
 
 Route::middleware('auth')->group(function () {
@@ -30,7 +29,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/tempats', [TempatController::class, 'index'])->name('tempats.index');
     Route::get('/kajian', [KajianController::class, 'index'])->name('kajian.index');
-    Route::resource('kajian', KajianController::class)->except(['destroy']);
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/pendaftaran-kajian/{pendaftaranKajian}', [PendaftaranKajianController::class, 'show'])
@@ -38,10 +36,8 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin,panitia'])->group(function () {
-    Route::resource('kajian', KajianController::class)->except(['destroy']);
-    Route::get('/kajian/{kajian}/batal', [KajianController::class, 'formBatal'])->name('kajian.batal.form');
-    Route::post('/kajian/{kajian}/batal', [KajianController::class, 'batal'])->name('kajian.batal');
     Route::get('/pendaftaran-kajian', [PendaftaranKajianController::class, 'adminIndex'])->name('pendaftaran-kajian.admin.index');
+    Route::get('/kajian/{kajian}', [KajianController::class, 'show'])->name('kajian.show')->whereNumber('kajian');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -101,4 +97,11 @@ Route::middleware(['auth', 'role:panitia'])->group(function () {
         PendaftaranKajianController::class,
         'checkIn',
     ])->name('peserta.checkin.store');
+
+    Route::get('/kajian/create', [KajianController::class, 'create'])->name('kajian.create');
+    Route::post('/kajian/create', [KajianController::class, 'store'])->name('kajian.store');
+    Route::get('/kajian/{kajian}/edit', [KajianController::class, 'edit'])->name('kajian.edit');
+    Route::post('/kajian/{kajian}/edit', [KajianController::class, 'update'])->name('kajian.update');
+    Route::get('/kajian/{kajian}/batal', [KajianController::class, 'batalForm'])->name('kajian.batal.form');
+    Route::post('/kajian/{kajian}/batal', [KajianController::class, 'batal'])->name('kajian.batal');
 });

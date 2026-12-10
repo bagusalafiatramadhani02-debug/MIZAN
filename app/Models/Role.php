@@ -10,10 +10,6 @@ class Role extends Model
 {
     use HasFactory;
 
-    public const ADMIN = 'admin';
-    public const PANITIA = 'panitia';
-    public const JAMAAH = 'jamaah';
-
     protected $fillable = [
         'name',
         'description',

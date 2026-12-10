@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Carbon\Carbon;
 
 class KajianController extends Controller
 {
@@ -18,14 +19,14 @@ class KajianController extends Controller
         $query = Kajian::with(['tempat', 'creator'])->latest('waktu_mulai');
 
         if ((int) $user->role_id === 2) {
-            // Panitia hanya bisa melihat kajian yang dia buat sendiri
+
             $query->where('created_by', $user->id);
         } elseif ((int) $user->role_id !== 1) {
-            // Jamaah hanya melihat yang disetujui
+
             $query->where('status', 'disetujui');
         }
 
-        // Filter status untuk Admin (role 1) & Panitia (role 2)
+
         if (in_array((int) $user->role_id, [1, 2], true) && $request->filled('status')) {
             $query->where('status', $request->status);
         }
@@ -53,6 +54,21 @@ class KajianController extends Controller
         ], [
             'waktu_mulai.after' => 'Waktu kajian harus diisi setelah waktu sekarang.',
         ]);
+
+        $tanggal = Carbon::parse($validated['waktu_mulai'])->toDateString();
+
+        $bentrok = Kajian::where('tempat_id', $validated['tempat_id'])
+            ->whereDate('waktu_mulai', $tanggal)
+            ->whereIn('status', ['pending', 'disetujui'])
+            ->exists();
+
+        if ($bentrok) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'waktu_mulai' => 'Sudah ada kajian di tempat tersebut pada tanggal yang sama.',
+                ]);
+        }
 
         Kajian::create([
             'tempat_id'      => $validated['tempat_id'],
@@ -114,6 +130,22 @@ class KajianController extends Controller
             'waktu_mulai' => ['required', 'date', 'after:now'],
             'kuota_total' => ['required', 'integer', 'min:1'],
         ]);
+
+        $tanggal = Carbon::parse($validated['waktu_mulai'])->toDateString();
+
+        $bentrok = Kajian::where('tempat_id', $validated['tempat_id'])
+            ->whereDate('waktu_mulai', $tanggal)
+            ->whereIn('status', ['pending', 'disetujui'])
+            ->where('id', '!=', $kajian->id)
+            ->exists();
+
+        if ($bentrok) {
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'waktu_mulai' => 'Sudah ada kajian lain di tempat tersebut pada tanggal yang sama.',
+                ]);
+        }
 
         $kajian->update([
             'tempat_id'      => $validated['tempat_id'],

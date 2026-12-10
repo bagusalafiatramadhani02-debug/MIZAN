@@ -13,7 +13,6 @@
 <body>
     <div class="app-wrapper">
         <input type="checkbox" id="sidebar-toggle" hidden>
-
         @include('layouts.partials.sidebar')
 
         <div class="main-area">
