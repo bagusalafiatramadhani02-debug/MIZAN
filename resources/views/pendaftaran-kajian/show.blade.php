@@ -66,19 +66,6 @@
                         </td>
                         <td style="padding: 12px; border-bottom: 1px solid var(--border-subtle);">
                             <div class="kehadiran-cell">
-<<<<<<< HEAD
-                                <span>{{ $peserta->is_hadir ? 'Hadir' : 'Belum hadir' }}</span>
-
-                                @if (auth()->user()->role_id == 2)
-                                    <form action="{{ route('peserta.kehadiran.toggle', $peserta) }}" method="POST">
-                                        @csrf
-                                        @method('PUT')
-                                        <button type="submit"
-                                            class="btn-action {{ $peserta->is_hadir ? 'btn-delete' : 'btn-olive' }}">
-                                            {{ $peserta->is_hadir ? 'Batalkan hadir' : 'Tandai hadir' }}
-                                        </button>
-                                    </form>
-=======
                                 @if ($peserta->checkin)
                                     <span>
                                         Sudah check in pada :
@@ -95,7 +82,6 @@
                                             </button>
                                         </form>
                                     @endif
->>>>>>> b0bbc361b3fc1720c8d2680cf5667e79c8e3af8a
                                 @endif
                             </div>
                         </td>
