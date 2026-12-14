@@ -29,3 +29,8 @@ Manajemen Informasi Zakat dan Kajian - aplikasi web berbasis Laravel untuk menge
 | Bagus Al-afiat Ramadhani | 434251042 | Pengelolaan repository dan branch, autentikasi, RBAC (tabel role, middleware), seeder akun |
 | M. Ghazi Nabil | 434251073 | Layout Blade, halaman Guest, dashboard setiap role |
 | M. Hafidz Abdillah | 434251042 | Pengujian otomatis, laporan dengan Query Builder, README dan ERD, Docker |
+
+**Laporan Project**
+
+[Laporan Project UAS - MIZAN Kelompok 5.pdf](https://github.com/user-attachments/files/36342424/Laporan.Project.UAS.-.MIZAN.Kelompok.5.pdf)
+
